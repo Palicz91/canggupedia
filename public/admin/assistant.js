@@ -442,12 +442,17 @@
     document.body.appendChild(button);
 
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) toggle(false); });
-    window.addEventListener('resize', function () { if (!panel.hidden) placeAboveStrip(); });
-    placeAboveStrip();
-    if (window.ResizeObserver && document.getElementById('cp-strip')) {
-      new ResizeObserver(placeAboveStrip).observe(document.getElementById('cp-strip'));
-    }
+    window.addEventListener('resize', placeAboveStrip);
     addBubble('bot', GREETING);
+    // The bottom strip comes later in the page than this script, so measure it once the page is
+    // parsed, and again whenever it changes height (on a phone it wraps to two or three lines).
+    function watchStrip() {
+      placeAboveStrip();
+      var strip = document.getElementById('cp-strip');
+      if (window.ResizeObserver && strip) new ResizeObserver(placeAboveStrip).observe(strip);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchStrip);
+    else watchStrip();
   }
 
   if (document.body) build();
