@@ -39,3 +39,5 @@ A section with no venues in an area still shows its box on that area's page, mar
 To add a new type (like "Rooftop"), go to Categories & types, open the section, click Add type, name it, and Save. After about 2 minutes reload the admin page and the new type is in every venue's Type list.
 
 Deleting works the same way: the website updates by itself about 2 minutes later. The bar at the bottom shows no countdown for a delete, so just reload the website after 2 minutes.
+
+Not sure how to do something? Press Ask for help at the bottom right of the screen. Type your question, or tell it what to change, like "move Noah to number 5 on Tuesday". You can also send a photo of your screen or paste a screenshot. When you ask for a change, it first shows what it will do. Nothing changes until you press Yes, do it. Then it goes live by itself in about 2 minutes, and if you had that screen open, reload the page.

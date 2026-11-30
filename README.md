@@ -112,6 +112,15 @@ disagree. **Change one, change both.** The test loads `helpers.js` through `new 
 than importing it, because Vite rewrites the UMD wrapper's `module` check and sends it down the
 browser branch with no global to attach to.
 
+## Admin chat
+
+A help chat (button **Ask for help**) sits in the admin. Ivan asks how to do something or asks for a
+content change; the chat shows what it will change and applies it, as one commit with his own login,
+only after **Yes, do it**. It calls Gemini through `netlify/functions/assistant.js` (needs the Netlify
+env var `GEMINI_API_KEY`, functions scope). Files, the change contract and the security model:
+`docs/admin-for-agents.md` section 9. Every question and answer is logged (Netlify Blobs,
+`@netlify/blobs`, the only dependency added for it); read the log with `node scripts/chat-log.mjs`.
+
 ## Deploys
 
 Two things build the site:

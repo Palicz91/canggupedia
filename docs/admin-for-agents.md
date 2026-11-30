@@ -235,9 +235,89 @@ handle of the long list.)
 | Venue order screen | `public/admin/venue-order-widget.js` |
 | One-click Save | `public/admin/one-click-save.js` |
 | Manual build button function | `netlify/functions/deploy.js` |
+| Admin chat (help assistant) | `public/admin/assistant.js`, `public/admin/assistant-ops.js`, `netlify/functions/assistant.js`, `netlify/assistant/`, `src/pages/admin/assistant-data.json.ts` |
 | Site ordering and parsing | `src/lib/venues.ts`, `src/lib/promo-days.ts`, `src/lib/events.ts`, `src/lib/hours.ts`, `src/lib/links.ts` |
 | Pages | `src/pages/daily-promos.astro`, `happy-hour.astro`, `deals.astro`, `events.astro`, `canggu/`, `uluwatu/` |
 | Tests | `test/*.test.ts` (vitest), `e2e/*.spec.ts` (Playwright; admin screens run against a test backend via `npm run build:e2e`) |
 | Ivan's own guide | `docs/ivan-guide.md` |
 | Publishing and traps | `docs/publishing.md` |
 | Admin UX history | `docs/admin-ux-audit.md` |
+
+## 9. Admin chat (help assistant)
+
+Added 2026-11-30. A round **Ask for help** button at the bottom right of `/admin/` opens a chat for
+Ivan. He can ask how to do something (answered from `docs/ivan-guide.md`, also from a screenshot or a
+pasted photo of his screen) or ask for a content change. A change is shown as plain English lines and
+applied only after he presses **Yes, do it**, as ONE commit to `main` made from his own browser with
+his own login, the same way a Save commits. Netlify builds it and the status strip counts down to
+"Live on the website" (the chat fires the `cp:committed` event, which `index.html` listens for).
+
+### Files
+
+| Thing | Path |
+|---|---|
+| Browser UI, data fetch, commit flow | `public/admin/assistant.js` |
+| Rules for every change (pure, tested) | `public/admin/assistant-ops.js` (`window.CpAssistantOps`) |
+| Proxy to Gemini (login required) | `netlify/functions/assistant.js` |
+| Prompt and Gemini call/parse (outside `netlify/functions` on purpose: every file there becomes a function) | `netlify/assistant/prompt.js`, `netlify/assistant/gemini.js` |
+| Guide text + flat venue list, built at deploy time | `src/pages/admin/assistant-data.json.ts` → `/admin/assistant-data.json` |
+| Chat log (Netlify Blobs) and its reader | `netlify/assistant/log.js`, `scripts/chat-log.mjs` |
+| Tests | `test/assistant-ops.test.ts`, `test/assistant-function.test.ts`, `test/assistant-prompt.test.ts` |
+
+### Change types (the contract with the model)
+
+`validateChanges` rejects anything else, anything with an unknown id/day/area/section/tab, and any value
+outside the per-list whitelist (same lists and fields as section 2). Lists: `happy_hours`, `daily_promos`,
+`deals`, `events`.
+
+1. `move_promo { day, id, position }`: writes the WHOLE day list to `promo_order[day]`, like the order screen.
+2. `move_venue { area, section, tab?, id, position }`: same list the venue order screen shows (`effectiveOrder`), writes `venue-order/<area>.json` under `<section>` or `<section>__<tab>`.
+3. `update_item { list, id, set }`
+4. `add_item { list, item, use_attached_photo? }`: id is `slugify(title or venue)-<base36 time>`, appended to the array. Needs the required values of that list (including `location`).
+5. `remove_item { list, id }`: for promos also cleans `promo_order`.
+6. `update_venue { section, id, set, use_attached_photo? }`: never `id` or `category`.
+7. `update_home { set }`
+
+An empty text removes an optional value; required ones (title, venue name, days, area, date, venue link and type) can't be emptied. Links get the same clean-up as a Save. An attached photo is
+downscaled to 1600 px JPEG and uploaded in the same commit as `public/images/<name>-<base36 time>.jpg`.
+
+### Security model
+
+- The function is only a proxy: it needs a logged-in Identity user (401 without), holds no GitHub token and
+  never returns or logs `GEMINI_API_KEY`.
+- All writes happen in the browser through git-gateway (`/.netlify/git/github/...`) with the editor's own
+  JWT, so only invited editors can write.
+- Every proposal is validated in the browser against freshly read files before it is shown, and again
+  (fresh read) after "Yes, do it". Anything invalid is dropped and told to Ivan in plain words.
+- The commit uses the git data API (blobs, tree, commit, then move `refs/heads/main`). If the move fails
+  because someone saved meanwhile (409/422) the whole flow is redone once from fresh files.
+- A commit message never contains `[skip netlify]` or `[skip ci]`: brackets are stripped from model text.
+
+### Model and settings
+
+- Model `gemini-3.8-flash` (constant `MODEL` in `netlify/assistant/gemini.js`), JSON mode, thinking level low.
+- Env var `GEMINI_API_KEY`: Netlify, scope **Functions**. Not in the repo. Without it the function answers 503
+  `no-key` and the chat says something went wrong.
+- Netlify stops a synchronous function at 10 s; the Gemini call is aborted at 9 s (504 `slow`).
+- Limits: body 5 MB, 30 messages, 4000 characters per message, image jpeg/png/webp up to 4 MB.
+
+### Chat log (for improving the prompt)
+
+Every question is logged (added 2026-11-30, Adam's ask) in the Netlify Blobs store `assistant-log`
+(`netlify/assistant/log.js`). The function writes one `exchange` record per question: time, editor email,
+the question, whether a photo was attached, the answer, the changes offered, error, Gemini time in ms and
+the model. The key is a time-sortable `logId`, which the function returns to the browser. The browser then
+reports what happened to the answer as `event` records under `<logId>.<event>-<time>`: `shown` (the preview
+lines and the "I can't do" lines), `yes`, `no`, `done` or `failed` (with the message). The photo itself is
+not stored. Logging is best effort: a slow or broken store never blocks or breaks the chat, and the log
+write gets only the time left before Netlify's 10 s limit.
+
+Read it: `node scripts/chat-log.mjs` (last 50), `--all`, or `--json` (one record per line, for analysis).
+It needs `NETLIFY_AUTH_TOKEN` or a logged-in netlify CLI. Things to look for: answers that offered no
+change where Ivan wanted one, `can't` lines, `no` after a preview (wrong proposal), `failed`, slow `ms`.
+
+### Testing
+
+`npm test` covers the rules, the function (mocked Gemini and log store) and the prompt. The browser flow itself (button,
+upload, commit) is not covered by an automated test: try it on the live admin with a harmless change.
+

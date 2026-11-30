@@ -182,6 +182,55 @@
       #cp-strip .cp-actions { order: 3; flex: 1 1 100%; }
       #cp-help { bottom: 116px; }
     }
+
+    /* ---------- help chat (assistant.js) ---------- */
+    .cp-chat-open {
+      position: fixed; right: 16px; bottom: 68px; z-index: 240; min-height: 48px; padding: 0 20px;
+      border: 0; border-radius: 24px; background: var(--cp-orange-ink); color: #fff; cursor: pointer;
+      font: 700 15px/1 var(--cp-font); box-shadow: 0 8px 24px rgba(31,41,55,.28);
+    }
+    .cp-chat-open[hidden] { display: none; }
+    .cp-chat-open:hover { background: #7c2d12; }
+    #cp-chat {
+      position: fixed; right: 16px; bottom: 68px; z-index: 260; width: 380px; max-width: calc(100vw - 32px);
+      height: 70vh; max-height: calc(100vh - 100px); display: flex; flex-direction: column; background: #fff; color: var(--cp-ink);
+      border: 1px solid var(--cp-line); border-radius: 16px; box-shadow: 0 20px 50px rgba(31,41,55,.22); font: 15px/1.45 var(--cp-font);
+    }
+    #cp-chat[hidden] { display: none; }
+    #cp-chat .cp-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--cp-line); }
+    #cp-chat .cp-chat-close { min-width: 44px; min-height: 44px; border: 0; background: transparent; cursor: pointer; font-size: 26px; line-height: 1; color: #374151; }
+    #cp-chat .cp-chat-list { flex: 1 1 auto; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    #cp-chat .cp-chat-msg { max-width: 88%; padding: 8px 12px; border-radius: 14px; overflow-wrap: anywhere; }
+    #cp-chat .cp-chat-text { white-space: pre-wrap; }
+    #cp-chat .cp-chat-bot { align-self: flex-start; background: #f3f4f6; }
+    #cp-chat .cp-chat-me { align-self: flex-end; background: var(--cp-warm); border: 1px solid var(--cp-warm-line); }
+    #cp-chat .cp-chat-typing { color: #374151; font-style: italic; }
+    #cp-chat .cp-chat-pic { display: block; max-width: 100%; max-height: 160px; border-radius: 8px; margin-bottom: 6px; }
+    #cp-chat .cp-chat-card { align-self: stretch; border: 1px solid var(--cp-warm-line); background: var(--cp-warm); border-radius: 12px; padding: 10px 12px; }
+    #cp-chat .cp-chat-card-title { display: block; margin-top: 4px; }
+    #cp-chat .cp-chat-lines { margin: 4px 0 8px; padding-left: 20px; }
+    #cp-chat .cp-chat-lines li { margin-bottom: 4px; }
+    #cp-chat .cp-chat-card-actions { display: flex; gap: 8px; margin-top: 8px; }
+    #cp-chat .cp-chat-note { color: #374151; margin-top: 6px; }
+    #cp-chat .cp-chat-yes, #cp-chat .cp-chat-no, #cp-chat .cp-chat-send, #cp-chat .cp-chat-photo {
+      min-height: 44px; padding: 0 16px; border-radius: 10px; cursor: pointer; font: 600 15px/1 var(--cp-font);
+      border: 1px solid var(--cp-line); background: #fff; color: var(--cp-ink);
+    }
+    #cp-chat .cp-chat-yes, #cp-chat .cp-chat-send { background: var(--cp-orange-ink); border-color: var(--cp-orange-ink); color: #fff; }
+    #cp-chat button:disabled { opacity: .55; cursor: default; }
+    #cp-chat .cp-chat-thumbs { position: relative; align-self: flex-start; margin: 0 12px 4px; }
+    #cp-chat .cp-chat-thumbs[hidden] { display: none; }
+    #cp-chat .cp-chat-thumb { display: block; height: 64px; border-radius: 8px; border: 1px solid var(--cp-line); }
+    #cp-chat .cp-chat-thumb-x { position: absolute; top: -10px; right: -10px; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; font-size: 0; }
+    #cp-chat .cp-chat-thumb-x::after { content: "\00d7"; font-size: 18px; line-height: 24px; width: 24px; height: 24px; display: block; margin: 10px 0 0 10px; border-radius: 12px; background: var(--cp-ink); color: #fff; text-align: center; }
+    #cp-chat .cp-chat-form { border-top: 1px solid var(--cp-line); padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+    #cp-chat .cp-chat-input { width: 100%; box-sizing: border-box; resize: none; padding: 8px 10px; border: 1px solid #9ca3af; border-radius: 10px; font: 15px/1.4 var(--cp-font); color: var(--cp-ink); }
+    #cp-chat .cp-chat-buttons { display: flex; justify-content: space-between; gap: 8px; }
+    #cp-chat button:focus-visible, .cp-chat-open:focus-visible, #cp-chat textarea:focus-visible { outline: 3px solid var(--cp-orange); outline-offset: 2px; }
+    @media (max-width: 899px) { .cp-chat-open { bottom: 116px; } }
+    @media (max-width: 599px) {
+      #cp-chat { left: 0; right: 0; top: 0; bottom: 0 !important; width: auto; max-width: none; height: auto; max-height: none; border-radius: 0; border: 0; }
+    }
   </style>
 </head>
 <body>
@@ -192,6 +241,8 @@
   <script src="/admin/one-click-save.js"></script>
   <script src="/admin/venue-order-widget.js"></script>
   <script src="/admin/promo-order-widget.js"></script>
+  <script src="/admin/assistant-ops.js"></script>
+  <script src="/admin/assistant.js"></script>
 
   <div id="cp-strip" role="status" aria-live="polite">
     <i class="cp-progress" aria-hidden="true"></i>
@@ -206,6 +257,7 @@
       <h4>Save puts it on the website</h4>
       <p>Press <kbd>Save</kbd> and that's it. The bar at the bottom says <em>Live on the website</em> once the update is online, usually about 2 minutes later.</p>
     </section>
+    <section><h4>Ask for help</h4><p>Press <kbd>Ask for help</kbd> at the bottom right. Ask how to do something, or tell it what to change. It shows what it will change and waits for your <kbd>Yes, do it</kbd>.</p></section>
     <section><h4>Add a venue</h4><p>Pick a section on the left &rarr; <kbd>Add</kbd> at the top right &rarr; fill in the form &rarr; <kbd>Save</kbd>.</p></section>
     <section><h4>Change a venue</h4><p>Type its name in the search box at the top &rarr; click it &rarr; change what you want &rarr; <kbd>Save</kbd>.</p></section>
     <section><h4>Change a photo</h4><p><kbd>Choose an image</kbd> &rarr; <kbd>Upload</kbd> &rarr; pick a photo from your computer. No links needed.</p></section>
@@ -528,6 +580,8 @@
         name: 'postPublish',
         handler: function (ctx) { lastLink = pageFor(ctx.entry.get('data')); showBuilding('save'); }
       });
+      // The help chat (assistant.js) commits on its own, not through Decap, so it announces itself.
+      window.addEventListener('cp:committed', function () { lastLink = SITE; showBuilding('save'); });
       // Delete commits straight away too, but fires its own event; the strip used to stay silent.
       CMS.registerEventListener({
         name: 'postUnpublish',
