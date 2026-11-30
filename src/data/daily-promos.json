@@ -364,7 +364,7 @@
         "Monday"
       ],
       "title": "MONDAY SPECIAL – PITA SOUVLAKI KEBABS FOR JUST IDR 50K!",
-      "id": "monday-special-pita-souvlaki-kebabs-for-just-idr-50k-mx2qepuw",
+      "id": "monday-special-pita-souvlaki-kebabs-for-just-idr-50k-mx2relt2",
       "description": "MONDAY SPECIAL – PITA SOUVLAKI KEBABS FOR JUST IDR 50K!\n\nCraving some Greek food? Santorini Greek Restaurant has a special Monday treat for you!\n\nEnjoy your favourite pita souvlaki kebabs for only IDR 50,000. Whether you prefer classic chicken gyros, something spicy, or a vegetarian option, there’s something for everyone.\n\nMONDAY SPECIAL DETAILS\n\n🥙 Classic Chicken Gyros\n🥙 Chicken Gyros Spicy\n🥙 Pita Kebab\n🥙 Pita Vegetarian\n🥙 Pita Falafel\n\n💰 IDR 50,000\n📅 Every Monday\n🍽️ Dine-in only\n📍 Santorini Greek Restaurant – Kuta, Seminyak, Sanur & Canggu\n\nA delicious Greek-inspired meal at a special price. Available every Monday at Santorini Greek Restaurant!",
       "googleMapsUrl": "https://maps.app.goo.gl/BqEiyTjwN5NMk5Ji8"
     },
@@ -379,7 +379,7 @@
         "Saturday"
       ],
       "title": " PASTA 2 FOR 1",
-      "id": "pasta-2-for-1-mx2qepuw",
+      "id": "pasta-2-for-1-mx2relt2",
       "description": " PASTA 2 FOR 1 AT CAPRI – THE PERFECT LUNCH DEAL!\n\nPasta lovers, this one’s for you! Enjoy a delicious Italian pasta lunch with Capri’s 2-for-1 special, perfect for sharing your favourite pasta dishes without spending twice as much.\n\nPASTA 2 FOR 1 DETAILS\n\n💰 2 for 1 on pasta\n📅 Every Monday, Friday & Saturday\n⏰ 12 PM – 4 PM\n\n📍 Capri Seminyak\nJl. Camplung Tanduk, Seminyak\n\n📍 Capri Sanur\nJl. Sanur Beach Walk Street, Sunrise Food Centre 3–4\n\nWhether you’re around Seminyak or Sanur, make lunchtime a little more Italian with Capri!",
       "googleMapsUrl": "https://maps.app.goo.gl/mfwSsywe7kci58eX8"
     },
@@ -392,21 +392,39 @@
         "Monday"
       ],
       "title": " MONDAY NIGHT OPEN MIC",
-      "id": "monday-night-open-mic-mx2qepux",
+      "id": "monday-night-open-mic-mx2relt2",
       "description": " MONDAY NIGHT OPEN MIC AT GIMME SHELTER!\n\nGot a song to sing, an instrument to play, or simply love live music? Monday nights at Gimme Shelter are all about getting on stage and sharing your talent. Everyone is welcome to join the open mic session, whether you’re a performer or there to enjoy the atmosphere.\n\nMONDAY NIGHT OPEN MIC DETAILS\n\n🎶 Open mic session\n🎤 Everyone is welcome on stage\n📅 Every Monday\n⏰ From 9:30 PM\n📍 Gimme Shelter, Bali\n\nBring your talent, enjoy the music and make Monday night a little different at Gimme Shelter!",
       "googleMapsUrl": "https://maps.app.goo.gl/FjK7xjCv2WpfHhgC6"
+    },
+    {
+      "venueInstagram": "https://www.instagram.com/thebench.canggu",
+      "venue": "THE BENCH SPORTS!",
+      "imageUrl": "/images/whatsapp-image-2026-11-30-at-12.05.26-pm.jpeg",
+      "location": "canggu",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "title": "BURGER & PINT – LUNCH DEAL ",
+      "id": "burger-and-pint-lunch-deal-mx2relt2",
+      "description": "BURGER & PINT – LUNCH DEAL AT THE BENCH SPORTS!\n\nLooking for a good lunch spot in Canggu? The Bench Sports has the perfect weekday combo for burger lovers: enjoy a Burger & Pint deal for IDR 150K++.\n\nA juicy burger paired with a cold pint, making lunchtime something to look forward to.\n\nBURGER & PINT DETAILS\n\n🍔 Burger & Pint combo\n💰 IDR 150K++\n📅 Monday – Friday\n⏰ 12 PM – 3 PM\n📍 The Bench Sports, Canggu, Bali\n\nAvailable every weekday, perfect for a relaxed lunch break at The Bench",
+      "googleMapsUrl": "https://maps.app.goo.gl/HCfsUV5XbSsCBJQh8"
     },
     {
       "venueInstagram": "https://www.instagram.com/tacosaqui.bali/",
       "venue": "Tacosaqui bali",
       "imageUrl": "/images/poster-taco-selasa-retro-uluwatu.png",
-      "location": "canggu",
+      "location": "both",
+      "bookingUrl": "tacosaquibali.com",
       "days": [
         "Tuesday"
       ],
       "title": "Taco tuesday",
       "id": "taco-tueday-mvgafr0w",
-      "description": "35k tacos all day Umalas and Uluwatu venue",
+      "description": "TACO TUESDAY – TACOS FOR JUST IDR 35K AT TACOS AQUÍ!\n\nTuesdays are made for tacos! Head over to Tacos Aquí and enjoy tacos for only IDR 35K, available all day, with live music every Tuesday to make the experience even better.\n\nTACO TUESDAY DETAILS\n\n🌮 Tacos for IDR 35K\n📅 Every Tuesday\n⏰ All day\n🎶 Live music every Tuesday\n📍 Tacos Aquí – Umalas & Uluwatu\n\nGood tacos, great music and a relaxed Mexican-inspired atmosphere. Make your Tuesday plans at Tacos Aquí!",
       "googleMapsUrl": "https://maps.google.com/?q=Tacos+Aqui%2C+Jl.+Bumbak+No.79-81%2C+Umalas%2C+Bali"
     },
     {
@@ -432,7 +450,7 @@
       ],
       "title": "Sol rooftop Taco Tuesday",
       "id": "sol-rooftop-taco-tuesday-mwa2nm3k",
-      "description": "Taco and Slushy Margarita special all day",
+      "description": "TACO TUESDAY AT SOL ROOFTOP – TACOS, SLUSHIES & MARGARITA SPECIALS!\n\nMake your Tuesdays a little more exciting at Sol Rooftop with a day dedicated to tacos, refreshing slushies and special margaritas. Whether you’re stopping by for a casual afternoon or enjoying the rooftop atmosphere, it’s a great excuse to treat yourself to some Mexican-inspired favourites.\n\nTACO TUESDAY DETAILS\n\n🌮 Taco specials\n🍹 Slushy specials\n🍸 Margarita specials\n📅 Every Tuesday\n⏰ All day\n📍 Sol Rooftop, Bali\n\nGood food, refreshing drinks and rooftop vibes – all day Tuesday at Sol Rooftop!",
       "googleMapsUrl": "https://maps.app.goo.gl/qQ2CZtmHhVUjGs3B8"
     },
     {
