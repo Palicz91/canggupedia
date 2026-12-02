@@ -1,0 +1,16 @@
+{
+  "name": "House of Kairos",
+  "featured": true,
+  "imageUrl": "/images/gym-wide.webp",
+  "location": "canggu",
+  "openingHours": "",
+  "id": "canggu-house-of-kairos",
+  "description": "House of Kairos is a premium private wellness and lifestyle club located in Seseh, near Canggu, Bali.\n\nIt's much more than a regular gym. Think of a luxury fitness club combined with a recovery spa, restaurant and co-working space.",
+  "instagramUrl": "https://www.instagram.com/house_of_kairos",
+  "category": "wellness",
+  "subcategory": [
+    "gym",
+    "pilates"
+  ],
+  "googleMapsUrl": "https://maps.app.goo.gl/TeVJFhd8wrD3xMN37"
+}
