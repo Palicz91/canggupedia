@@ -29,7 +29,7 @@ The CMS config is generated at build time by `src/pages/admin/config.yml.ts`. Th
 | Screen Ivan sees | File(s) it writes | Shape |
 |---|---|---|
 | Home page | `src/data/home.json` | `{ title, tagline, intro, cangguImage, uluwatuImage }` |
-| Food & Dining, Hangout Spots, Wellness & Fitness, Fun & Family, Coffee & Matcha, Co Working, BYOB, Services (8 venue screens) | one file per venue: `src/data/venues/<section>/<id>.json`. Sections: `food`, `hangout`, `wellness`, `fun-family`, `coffee-matcha`, `co-working`, `byob`, `services` | see 2.1 |
+| Food & Dining, Hangout Spots, Wellness, Fun & Family, Coffee & Matcha, Co Working, BYOB, Services (8 venue screens) | one file per venue: `src/data/venues/<section>/<id>.json`. Sections: `food`, `hangout`, `wellness`, `fun-family`, `coffee-matcha`, `co-working`, `byob`, `services` | see 2.1 |
 | Order of venues → Canggu / Uluwatu | `src/data/venue-order/canggu.json`, `src/data/venue-order/uluwatu.json` | `{ "<section>": [venue ids], "<section>__<type>": [venue ids] }` |
 | Deals & events → Happy hours | `src/data/happy-hours.json` | `{ happy_hours: [...] }` |
 | Deals & events → Daily promos | `src/data/daily-promos.json` | `{ daily_promos: [...], promo_order?: { "Tuesday": [ids], ... } }` |
@@ -48,7 +48,7 @@ stored in JSON as `/images/<file>`.
 | Area | `location` | `canggu` or `uluwatu` only (never `both` for venues) |
 | Type | `subcategory` | **array** of type `value`s from `categories.json` for this section, at least 1 |
 | Photo | `imageUrl` | `/images/<file>`, optional |
-| Short description | `description` | |
+| Short description (Wellness: Description) | `description` | the venue popup keeps its line breaks |
 | Show "Our Top Pick" badge | `featured` | boolean, default false; also sorts the venue first (see 4.1) |
 | Google Maps link | `googleMapsUrl` | required |
 | Instagram | `instagramUrl` | full https URL |
@@ -59,6 +59,11 @@ stored in JSON as `/images/<file>`.
 | Table booking / Guest list / Tickets links | `tableBookingUrl`, `guestlistUrl`, `ticketUrl` | |
 | (hidden) | `id` | equals the file name without `.json` |
 | (hidden) | `category` | the section, equals the folder name |
+
+**Wellness is a short screen (2026-12-02, Ivan's request):** only Venue name, Area, Type, Photo,
+Description, Top Pick, Google Maps and Instagram. Opening hours, price range, note, discount code and the
+three booking links are left off (`SIMPLE_DROPS` in `config.yml.ts`); Ivan writes hours into the
+description instead. The section was renamed from "Wellness & Fitness" to "Wellness" (`categories.json`).
 
 Example: `src/data/venues/food/canggu-billy-ho.json` →
 `{ "id": "canggu-billy-ho", "name": "Billy Ho", "location": "canggu", "category": "food", "subcategory": ["dinner","brunch"], "featured": true, ... }`

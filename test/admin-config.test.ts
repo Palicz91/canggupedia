@@ -189,6 +189,19 @@ describe('admin config', () => {
     }
   });
 
+  it('the Wellness screen shows only the fields Ivan uses (2026-12-02)', async () => {
+    const config = await getConfig();
+    const wellness = config.collections.find((c: any) => c.name === 'wellness-venues');
+    expect(wellness.fields.map((f: any) => f.name)).toEqual([
+      'name', 'location', 'subcategory', 'imageUrl', 'description', 'featured',
+      'googleMapsUrl', 'instagramUrl', 'id', 'category',
+    ]);
+    expect(wellness.fields.find((f: any) => f.name === 'description').label).toBe('Description');
+    const food = config.collections.find((c: any) => c.name === 'food-venues');
+    expect(food.fields.map((f: any) => f.name)).toContain('openingHours');
+    expect(food.fields.find((f: any) => f.name === 'description').label).toBe('Short description');
+  });
+
   it('location is the second field', async () => {
     const config = await getConfig();
     const venueColls = config.collections.filter((c: any) => c.name.endsWith('-venues'));

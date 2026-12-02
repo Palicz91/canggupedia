@@ -308,8 +308,8 @@ export default function VenueGrid({
               </div>
 
               <h2 className="text-3xl font-bold mb-3">{selectedVenue.name}</h2>
-              <p className="text-gray-600 mb-6">
-                {selectedVenue.description}
+              <p className="text-gray-600 mb-6 whitespace-pre-line">
+                {selectedVenue.description?.trim()}
                 {selectedVenue.discountCode && (
                   <>
                     <br /><br />

@@ -2,7 +2,7 @@
 
 Go to the website and add /admin/ to the address. Log in with your email.
 
-On the left you see the sections: Home page, Food & Dining, Hangout Spots, Wellness & Fitness, Fun & Family, Coffee & Matcha, Co Working, BYOB, Services, Order of venues, Deals & events, and Categories & types.
+On the left you see the sections: Home page, Food & Dining, Hangout Spots, Wellness, Fun & Family, Coffee & Matcha, Co Working, BYOB, Services, Order of venues, Deals & events, and Categories & types.
 
 Every Save goes on the website by itself. After you press Save, the bar at the bottom of the screen counts down for about 2 minutes, then says Live on the website. Open the website and reload it to see your change. Nothing else to press. Saved more than 5 minutes ago and the website still looks old? Press Help, then Update the website now. If the bar at the bottom still shows a Put online now button, your admin page is an old copy: reload it once.
 

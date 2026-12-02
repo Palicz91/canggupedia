@@ -23,7 +23,13 @@ const linkField = (label: string, name: string, hint = '', required = false) => 
   label, name, widget: 'string', required, ...(hint ? { hint } : {}),
 });
 
-function venueCollection(cat: (typeof categories)[number], folder: string, singular: string, hoursExample: string) {
+// Admin fields a "simple" section leaves out. Ivan asked on 2026-12-02 for Wellness to have only
+// name, area, type, photo, description, top pick, Maps and Instagram; opening hours and the rest
+// go in the description, which the venue popup shows with its line breaks.
+const SIMPLE_DROPS = new Set(['openingHours', 'priceRange', 'note', 'discountCode', 'tableBookingUrl', 'guestlistUrl', 'ticketUrl']);
+
+function venueCollection(cat: (typeof categories)[number], folder: string, singular: string, hoursExample: string, simple = false) {
+  const allFields = venueFields(cat, hoursExample, simple);
   return {
     name: `${cat.value}-venues`,
     label: cat.title,
@@ -48,7 +54,12 @@ function venueCollection(cat: (typeof categories)[number], folder: string, singu
       { label: 'Top picks only', field: 'featured', pattern: true },
     ],
     view_groups: [{ label: 'Area', field: 'location' }],
-    fields: [
+    fields: simple ? allFields.filter((f) => !SIMPLE_DROPS.has(f.name)) : allFields,
+  };
+}
+
+function venueFields(cat: (typeof categories)[number], hoursExample: string, simple: boolean) {
+  return [
       { label: 'Venue name', name: 'name', widget: 'string' },
       { label: 'Area', name: 'location', widget: 'select', default: 'canggu', options: areaOptions,
         hint: 'Decides which page the venue shows on (Canggu or Uluwatu).' },
@@ -56,7 +67,10 @@ function venueCollection(cat: (typeof categories)[number], folder: string, singu
         options: cat.subcategories.map((s) => ({ label: s.name, value: s.value })),
         hint: 'Pick one or more. Missing a type? Add it under **Categories & types** in the left menu.' },
       imageField(),
-      { label: 'Short description', name: 'description', widget: 'text', hint: '2 to 3 sentences. This shows on the venue card.' },
+      simple
+        ? { label: 'Description', name: 'description', widget: 'text',
+            hint: 'The first lines show on the venue card. The whole text, line breaks and emojis included, shows when someone clicks **More**. Opening hours and prices can go here too.' }
+        : { label: 'Short description', name: 'description', widget: 'text', hint: '2 to 3 sentences. This shows on the venue card.' },
       { label: 'Show "Our Top Pick" badge', name: 'featured', widget: 'boolean', required: false, default: false,
         hint: 'Only for a few favourites. This adds the badge on the card. To move a venue up or down, use **Order of venues** in the left menu.' },
       linkField('Google Maps link', 'googleMapsUrl', 'Paste the link from Google Maps (Share → Copy link).', true),
@@ -79,15 +93,14 @@ function venueCollection(cat: (typeof categories)[number], folder: string, singu
       linkField('Ticket link', 'ticketUrl', 'Adds a purple "Ticket" button.'),
       { label: 'Ref', name: 'id', widget: 'hidden' },
       { label: 'Section', name: 'category', widget: 'hidden', default: cat.value },
-    ],
-  };
+  ];
 }
 
 const byValue = Object.fromEntries(categories.map((c) => [c.value, c]));
 const venueCollections = [
   venueCollection(byValue['food'], 'src/data/venues/food', 'food venue', '8AM – 10PM'),
   venueCollection(byValue['hangout'], 'src/data/venues/hangout', 'hangout venue', '5PM – 2AM'),
-  venueCollection(byValue['wellness'], 'src/data/venues/wellness', 'wellness venue', '6AM – 10PM'),
+  venueCollection(byValue['wellness'], 'src/data/venues/wellness', 'wellness venue', '6AM – 10PM', true),
   venueCollection(byValue['fun-family'], 'src/data/venues/fun-family', 'fun & family venue', '9AM – 6PM'),
   venueCollection(byValue['coffee-matcha'], 'src/data/venues/coffee-matcha', 'coffee & matcha venue', '7AM – 5PM'),
   venueCollection(byValue['co-working'], 'src/data/venues/co-working', 'co working venue', '8AM – 8PM'),
