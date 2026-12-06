@@ -46,7 +46,7 @@ stored in JSON as `/images/<file>`.
 |---|---|---|
 | Venue name | `name` | required |
 | Area | `location` | `canggu` or `uluwatu` only (never `both` for venues) |
-| Type | `subcategory` | **array** of type `value`s from `categories.json` for this section, at least 1 |
+| Type | `subcategory` | **array** of type `value`s from `categories.json` for this section, at least 1; a section with no types (BYOM) has a hidden empty list `[]` |
 | Photo | `imageUrl` | `/images/<file>`, optional |
 | Short description (Wellness: Description) | `description` | the venue popup keeps its line breaks |
 | Show "Our Top Pick" badge | `featured` | boolean, default false; also sorts the venue first (see 4.1) |
@@ -64,6 +64,16 @@ stored in JSON as `/images/<file>`.
 Description, Top Pick, Google Maps and Instagram. Opening hours, price range, note, discount code and the
 three booking links are left off (`SIMPLE_DROPS` in `config.yml.ts`); Ivan writes hours into the
 description instead. The section was renamed from "Wellness & Fitness" to "Wellness" (`categories.json`).
+
+**Ivan's changes of 2026-12-06:**
+- The venue popup (MORE) no longer shows Map and Instagram: the card already has both. It shows only the
+  Table Booking, Guestlist and Ticket buttons, each only when its link is filled in.
+- Food & Dining has Table booking and Ticket links but no Guestlist field (`SECTION_DROPS`).
+- BYOB is now **BYOM** (Build Your Own Meal): title and line in `categories.json`; the folder, URL
+  (`/canggu/byob/`) and key `byob` stay. Its only type, Bowls, is gone, so the section has no types: the
+  admin Type field is hidden with an empty list, the page shows no tab row, and the area box shows no tag
+  (Coming Soon only when the area has no BYOM venue). Adding a type under Categories & types brings the
+  Type field back after the next build.
 
 Example: `src/data/venues/food/canggu-billy-ho.json` →
 `{ "id": "canggu-billy-ho", "name": "Billy Ho", "location": "canggu", "category": "food", "subcategory": ["dinner","brunch"], "featured": true, ... }`

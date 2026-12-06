@@ -21,7 +21,10 @@ describe('venue data', () => {
   const venues = allVenueFiles();
 
   it('subcategory is always an array', () => {
-    for (const { path, data } of venues) {
+    for (const { path, data, category } of venues) {
+      // A new venue in a section with no types (BYOM) may be saved without the key; the site reads
+      // that as no types (subsOf), so only a present value has to be an array.
+      if (data.subcategory === undefined && category === 'byob') continue;
       expect(Array.isArray(data.subcategory), `${path} subcategory is not an array`).toBe(true);
     }
   });

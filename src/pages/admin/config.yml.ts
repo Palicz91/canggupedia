@@ -28,13 +28,19 @@ const linkField = (label: string, name: string, hint = '', required = false) => 
 // go in the description, which the venue popup shows with its line breaks.
 const SIMPLE_DROPS = new Set(['openingHours', 'priceRange', 'note', 'discountCode', 'tableBookingUrl', 'guestlistUrl', 'ticketUrl']);
 
+// Fields one section leaves out. Food & Dining takes table bookings and tickets but no guestlist
+// (Ivan, 2026-12-06: restaurants pay him commission on bookings and sometimes sell event tickets).
+const SECTION_DROPS: Record<string, Set<string>> = { food: new Set(['guestlistUrl']) };
+
 function venueCollection(cat: (typeof categories)[number], folder: string, singular: string, hoursExample: string, simple = false) {
-  const allFields = venueFields(cat, hoursExample, simple);
+  const drops = SECTION_DROPS[cat.value];
+  const allFields = venueFields(cat, hoursExample, simple).filter((f) => !drops?.has(f.name));
+  const types = cat.subcategories.length > 0 ? ' and one or more types' : '';
   return {
     name: `${cat.value}-venues`,
     label: cat.title,
     label_singular: singular,
-    description: `${cat.title} venues. Every venue has an Area (Canggu or Uluwatu) and one or more types. To find one fast, type its name in the search box at the top.`,
+    description: `${cat.title} venues. Every venue has an Area (Canggu or Uluwatu)${types}. To find one fast, type its name in the search box at the top.`,
     folder,
     format: 'json',
     extension: 'json',
@@ -63,9 +69,14 @@ function venueFields(cat: (typeof categories)[number], hoursExample: string, sim
       { label: 'Venue name', name: 'name', widget: 'string' },
       { label: 'Area', name: 'location', widget: 'select', default: 'canggu', options: areaOptions,
         hint: 'Decides which page the venue shows on (Canggu or Uluwatu).' },
-      { label: 'Type', name: 'subcategory', widget: 'select', multiple: true, min: 1,
-        options: cat.subcategories.map((s) => ({ label: s.name, value: s.value })),
-        hint: 'Pick one or more. Missing a type? Add it under **Categories & types** in the left menu.' },
+      // A section with no types (BYOM since 2026-12-06) gets a hidden empty Type list: a required
+      // select with nothing to pick blocked every Save. Adding a type under Categories & types
+      // brings the select back.
+      cat.subcategories.length > 0
+        ? { label: 'Type', name: 'subcategory', widget: 'select', multiple: true, min: 1,
+            options: cat.subcategories.map((s) => ({ label: s.name, value: s.value })),
+            hint: 'Pick one or more. Missing a type? Add it under **Categories & types** in the left menu.' }
+        : { label: 'Type', name: 'subcategory', widget: 'hidden', default: [] },
       imageField(),
       simple
         ? { label: 'Description', name: 'description', widget: 'text',
@@ -104,7 +115,7 @@ const venueCollections = [
   venueCollection(byValue['fun-family'], 'src/data/venues/fun-family', 'fun & family venue', '9AM – 6PM'),
   venueCollection(byValue['coffee-matcha'], 'src/data/venues/coffee-matcha', 'coffee & matcha venue', '7AM – 5PM'),
   venueCollection(byValue['co-working'], 'src/data/venues/co-working', 'co working venue', '8AM – 8PM'),
-  venueCollection(byValue['byob'], 'src/data/venues/byob', 'BYOB venue', '8AM – 9PM'),
+  venueCollection(byValue['byob'], 'src/data/venues/byob', 'BYOM venue', '8AM – 9PM'),
   venueCollection(byValue['services'], 'src/data/venues/services', 'service', '9AM – 6PM'),
 ];
 

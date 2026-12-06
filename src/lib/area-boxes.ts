@@ -65,7 +65,8 @@ export function areaBoxes(area: string, sections: HubSection[], deals: { locatio
     description: sec.description,
     href: `/${area}/${sec.key}`,
     ...(STYLES[sec.key] ?? FALLBACK),
-    subcategories: sec.types.length > 0 ? sec.types : [COMING_SOON],
+    // A section with venues but no types (BYOM) shows no tag rather than Coming Soon.
+    subcategories: sec.types.length > 0 ? sec.types : sec.hasVenues ? [] : [COMING_SOON],
   }));
 
   const hasDeals = deals.some((d) => showsInArea(d.location, area));

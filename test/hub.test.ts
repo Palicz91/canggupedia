@@ -13,8 +13,15 @@ describe('hubSections', () => {
       { location: 'uluwatu', category: 'wellness', subcategory: 'yoga' },
     ];
     expect(hubSections(cfg, venues, 'canggu')).toEqual([
-      { key: 'food', title: 'Food & Dining', description: 'Eat', types: ['Brunch'] },
-      { key: 'wellness', title: 'Wellness', description: 'Relax', types: [] },
+      { key: 'food', title: 'Food & Dining', description: 'Eat', types: ['Brunch'], hasVenues: true },
+      { key: 'wellness', title: 'Wellness', description: 'Relax', types: [], hasVenues: false },
+    ]);
+  });
+  it('says a section has venues even when it has no types (BYOM, 2026-12-06)', () => {
+    const noTypes = { byob: { title: 'BYOM', description: 'Meal', subcategories: [] } };
+    const venues = [{ location: 'canggu', category: 'byob', subcategory: [] }];
+    expect(hubSections(noTypes, venues, 'canggu')).toEqual([
+      { key: 'byob', title: 'BYOM', description: 'Meal', types: [], hasVenues: true },
     ]);
   });
   it('still lists every section for an area without venues', () => {

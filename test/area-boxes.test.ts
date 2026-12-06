@@ -18,6 +18,11 @@ describe('areaBoxes', () => {
     expect(byob.href).toBe('/canggu/byob');
   });
 
+  it('shows no Coming Soon tag on a section that has venues but no types', () => {
+    const sections = [{ key: 'byob', title: 'BYOM', description: 'Meal', types: [], hasVenues: true }];
+    expect(areaBoxes('canggu', sections, []).find((b) => b.key === 'byob')!.subcategories).toEqual([]);
+  });
+
   it('gives every box a style of its own', () => {
     expect(boxes('canggu').every((b) => !b.gradient.includes('gray'))).toBe(true);
   });

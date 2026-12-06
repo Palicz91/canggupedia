@@ -16,6 +16,8 @@ export interface HubSection {
   title: string;
   description: string;
   types: string[];
+  /** True when the area has a venue in this section, typed or not. */
+  hasVenues: boolean;
 }
 
 /**
@@ -32,6 +34,7 @@ export function hubSections(configs: Record<string, HubConfig>, venues: HubVenue
       types: cfg.subcategories
         .filter((s) => inSection.some((v) => subsOf(v as never).includes(s.value)))
         .map((s) => s.name),
+      hasVenues: inSection.length > 0,
     };
   });
 }

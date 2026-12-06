@@ -172,6 +172,8 @@ describe('admin config', () => {
       const catValue = coll.name.replace('-venues', '');
       const expected = categories.find((c) => c.value === catValue);
       const subField = coll.fields.find((f: any) => f.name === 'subcategory');
+      // A section with no types has a hidden empty list instead (BYOM, checked below).
+      if (expected!.subcategories.length === 0) continue;
       expect(subField.options.map((o: any) => o.value)).toEqual(
         expected!.subcategories.map((s) => s.value),
       );
@@ -200,6 +202,28 @@ describe('admin config', () => {
     const food = config.collections.find((c: any) => c.name === 'food-venues');
     expect(food.fields.map((f: any) => f.name)).toContain('openingHours');
     expect(food.fields.find((f: any) => f.name === 'description').label).toBe('Short description');
+  });
+
+  it('Food & Dining offers table booking and ticket links, no guestlist (2026-12-06)', async () => {
+    const config = await getConfig();
+    const food = config.collections.find((c: any) => c.name === 'food-venues');
+    const names = food.fields.map((f: any) => f.name);
+    expect(names).toContain('tableBookingUrl');
+    expect(names).toContain('ticketUrl');
+    expect(names).not.toContain('guestlistUrl');
+    const hangout = config.collections.find((c: any) => c.name === 'hangout-venues');
+    expect(hangout.fields.map((f: any) => f.name)).toContain('guestlistUrl');
+  });
+
+  it('BYOM has no Type to pick, so a venue saves without one (2026-12-06)', async () => {
+    const config = await getConfig();
+    const byob = config.collections.find((c: any) => c.name === 'byob-venues');
+    expect(byob.label).toBe('BYOM');
+    const type = byob.fields.find((f: any) => f.name === 'subcategory');
+    expect(type.widget).toBe('hidden');
+    expect(type.default).toEqual([]);
+    const food = config.collections.find((c: any) => c.name === 'food-venues');
+    expect(food.fields.find((f: any) => f.name === 'subcategory').min).toBe(1);
   });
 
   it('location is the second field', async () => {

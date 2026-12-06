@@ -140,14 +140,9 @@
     },
     {
       "value": "byob",
-      "title": "BYOB",
-      "description": "Your bowl, your choice, create your own bowl",
-      "subcategories": [
-        {
-          "name": "Bowls",
-          "value": "bowls"
-        }
-      ]
+      "title": "BYOM",
+      "description": "Your meal, your choice, create your own meal",
+      "subcategories": []
     },
     {
       "value": "services",

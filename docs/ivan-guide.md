@@ -2,13 +2,15 @@
 
 Go to the website and add /admin/ to the address. Log in with your email.
 
-On the left you see the sections: Home page, Food & Dining, Hangout Spots, Wellness, Fun & Family, Coffee & Matcha, Co Working, BYOB, Services, Order of venues, Deals & events, and Categories & types.
+On the left you see the sections: Home page, Food & Dining, Hangout Spots, Wellness, Fun & Family, Coffee & Matcha, Co Working, BYOM, Services, Order of venues, Deals & events, and Categories & types.
 
 Every Save goes on the website by itself. After you press Save, the bar at the bottom of the screen counts down for about 2 minutes, then says Live on the website. Open the website and reload it to see your change. Nothing else to press. Saved more than 5 minutes ago and the website still looks old? Press Help, then Update the website now. If the bar at the bottom still shows a Put online now button, your admin page is an old copy: reload it once.
 
 To change the two big photos on the front page, click Home page. There is one photo for Canggu and one for Uluwatu. Click Choose different image, then Upload, and pick a photo from your computer. Wide photos look best. You can also change the three lines of text at the top of the front page on the same screen. Save, and it goes live by itself.
 
 To add a venue, pick a section, click the Add button at the top right, fill in the form, and click Save. Set the Area to Canggu or Uluwatu, that decides which page it shows on. Pick one or more types (Brunch, Bars, Yoga…). For photos, click Choose an image then Upload. No links needed. For Instagram, paste the full link or just the username like @cratecafe. WhatsApp links like wa.me/62812… work too.
+
+When someone clicks MORE on a venue, they see the full description and the Table Booking, Guestlist and Ticket buttons. Map and Instagram are only on the card, not again inside MORE. A button only shows when its link is filled in. Food & Dining venues have Table booking and Ticket links, no Guestlist.
 
 To change a venue, type its name in the search box at the top, click it, make your changes, and Save.
 

@@ -179,31 +179,34 @@ export default function VenueGrid({
           <p className="text-xl text-gray-600">{config.description}</p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          <button
-            onClick={() => setActiveSubcategory(null)}
-            className={`px-6 py-2 rounded-full font-semibold transition-all cursor-pointer ${
-              !activeSubcategory
-                ? 'bg-gradient-tropical text-white shadow-lg'
-                : 'bg-white text-gray-700 hover:bg-gray-100'
-            }`}
-          >
-            All
-          </button>
-          {pills.map((sub) => (
+        {/* A section with no types (BYOM) shows no tab row at all, not a lone All. */}
+        {pills.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
             <button
-              key={sub.value}
-              onClick={() => setActiveSubcategory(sub.value)}
+              onClick={() => setActiveSubcategory(null)}
               className={`px-6 py-2 rounded-full font-semibold transition-all cursor-pointer ${
-                activeSubcategory === sub.value
+                !activeSubcategory
                   ? 'bg-gradient-tropical text-white shadow-lg'
                   : 'bg-white text-gray-700 hover:bg-gray-100'
               }`}
             >
-              {sub.name}
+              All
             </button>
-          ))}
-        </div>
+            {pills.map((sub) => (
+              <button
+                key={sub.value}
+                onClick={() => setActiveSubcategory(sub.value)}
+                className={`px-6 py-2 rounded-full font-semibold transition-all cursor-pointer ${
+                  activeSubcategory === sub.value
+                    ? 'bg-gradient-tropical text-white shadow-lg'
+                    : 'bg-white text-gray-700 hover:bg-gray-100'
+                }`}
+              >
+                {sub.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         {filteredVenues.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
@@ -360,31 +363,8 @@ export default function VenueGrid({
                 </div>
               )}
 
-              <div className="flex space-x-2 mb-3">
-                {toHref(selectedVenue.googleMapsUrl) && (
-                <a
-                  href={toHref(selectedVenue.googleMapsUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center space-x-2 bg-sunset-orange text-white py-2 px-4 rounded-xl hover:bg-sunset-coral transition"
-                >
-                  <MapPin size={18} />
-                  <span>Map</span>
-                </a>
-                )}
-                {toHref(selectedVenue.instagramUrl, 'instagram') && (
-                <a
-                  href={toHref(selectedVenue.instagramUrl, 'instagram')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center space-x-2 bg-pink-500 text-white py-2 px-4 rounded-xl hover:bg-pink-600 transition"
-                >
-                  <InstagramIcon size={18} />
-                  <span>Instagram</span>
-                </a>
-                )}
-              </div>
-
+              {/* No Map or Instagram here: the card already shows both, so the popup only adds the
+                  booking buttons (Ivan, 2026-12-06: "seems like double"). */}
               <div className="flex flex-wrap gap-2">
                 {toHref(selectedVenue.tableBookingUrl) && (
                   <a
