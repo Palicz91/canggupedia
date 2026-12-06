@@ -79,9 +79,9 @@ function venueFields(cat: (typeof categories)[number], hoursExample: string, sim
         : { label: 'Type', name: 'subcategory', widget: 'hidden', default: [] },
       imageField(),
       simple
-        ? { label: 'Description', name: 'description', widget: 'text',
+        ? { label: 'Description', name: 'description', widget: 'text_bold',
             hint: 'The first lines show on the venue card. The whole text, line breaks and emojis included, shows when someone clicks **More**. Opening hours and prices can go here too.' }
-        : { label: 'Short description', name: 'description', widget: 'text', hint: '2 to 3 sentences. This shows on the venue card.' },
+        : { label: 'Short description', name: 'description', widget: 'text_bold', hint: '2 to 3 sentences. This shows on the venue card.' },
       { label: 'Show "Our Top Pick" badge', name: 'featured', widget: 'boolean', required: false, default: false,
         hint: 'Only for a few favourites. This adds the badge on the card. To move a venue up or down, use **Order of venues** in the left menu.' },
       linkField('Google Maps link', 'googleMapsUrl', 'Paste the link from Google Maps (Share → Copy link).', true),
@@ -241,8 +241,10 @@ const areaSelect = {
   hint: 'Pick Canggu and Uluwatu to show it on both pages.',
 };
 
+// text_bold = a text box with a B button (public/admin/text-bold-widget.js, Ivan 2026-12-06); the
+// website prints the starred words bold (src/lib/bold.ts).
 const moreInfoField = {
-  label: 'More info', name: 'moreInfo', widget: 'text', required: false,
+  label: 'More info', name: 'moreInfo', widget: 'text_bold', required: false,
   hint: 'Shows when someone presses MORE, e.g. how to book a table. Leave empty and the card has no MORE button.',
 };
 
@@ -295,7 +297,7 @@ const dealsCollection = {
           { label: 'Venue', name: 'venue', widget: 'string' },
           promoMapsField,
           imageField(),
-          { label: 'Description', name: 'description', widget: 'text' },
+          { label: 'Description', name: 'description', widget: 'text_bold' },
           areaSelect,
           linkField('Booking link', 'bookingUrl', 'Adds a green Book button. A WhatsApp link opens a chat: wa.me/62812…'),
           linkField('Venue Instagram', 'venueInstagram', 'Profile link or username, e.g. @labrisabali'),
@@ -315,7 +317,7 @@ const dealsCollection = {
           { label: 'Venue', name: 'venue', widget: 'string' },
           promoMapsField,
           imageField(),
-          { label: 'Description', name: 'description', widget: 'text' },
+          { label: 'Description', name: 'description', widget: 'text_bold' },
           areaSelect,
           linkField('Booking link', 'bookingUrl', 'Adds a green Book button. A WhatsApp link opens a chat: wa.me/62812…'),
           linkField('Venue Instagram', 'venueInstagram', 'Profile link or username, e.g. @labrisabali'),
@@ -336,7 +338,7 @@ const dealsCollection = {
           imageField(),
           areaSelect,
           { label: 'Price', name: 'price', widget: 'string', required: false, hint: 'e.g. Free, or 150k IDR' },
-          { label: 'Description', name: 'description', widget: 'text', required: false },
+          { label: 'Description', name: 'description', widget: 'text_bold', required: false },
           linkField('Ticket link', 'ticketUrl'),
           { label: 'Ref', name: 'id', widget: 'hidden' },
         ],

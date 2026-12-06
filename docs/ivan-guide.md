@@ -36,6 +36,8 @@ What's On on the area pages shows the Monday to Sunday promos, from Daily promos
 
 Both promos and deals have a More info box. Write what people should know, like how to book a table, and the card gets a grey MORE button that opens your text. Leave the box empty and there is no MORE button.
 
+To make words bold, select them in the text box and press the B button above it (or Ctrl+B). It works in descriptions and More info boxes. Two stars appear round the bold words in the box; that is how the website knows to show them bold, and the line under the box shows how they will look. Press B again on the same words to take the bold off. If you ask the help chat to make words bold, it puts the two stars round them for you.
+
 A section with no venues in an area still shows its box on that area's page, marked Coming Soon. Add the first venue and its types replace those words. Types work the same way: a tab like Vegan or Late Bite shows on the website once a venue in that area uses it.
 
 To add a new type (like "Rooftop"), go to Categories & types, open the section, click Add type, name it, and Save. After about 2 minutes reload the admin page and the new type is in every venue's Type list.

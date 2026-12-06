@@ -9,6 +9,13 @@
 
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <style>
+    /* B button above the text boxes (text-bold-widget.js, 2026-12-06). */
+    .cp-bold-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .cp-bold-btn { font: 700 15px/1 Georgia, serif; width: 32px; height: 30px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: #111827; cursor: pointer; }
+    .cp-bold-btn:hover { background: #f3f4f6; border-color: #9ca3af; }
+    .cp-bold-tip { font-size: 12px; color: #6b7280; }
+    .cp-bold-look { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #f9fafb; color: #374151; font-size: 14px; }
+    .cp-bold-label { color: #6b7280; font-size: 12px; }
     /* One choice under Save instead of three. Cosmetic: if a CMS update renames the class, the options just come back. */
     [class*="-ToolbarDropdown"] [role="menuitem"]:nth-child(n + 2) { display: none !important; }
     /* Room for the status strip so the last field is never hidden behind it. */
@@ -241,6 +248,7 @@
   <script src="/admin/one-click-save.js"></script>
   <script src="/admin/venue-order-widget.js"></script>
   <script src="/admin/promo-order-widget.js"></script>
+  <script src="/admin/text-bold-widget.js"></script>
   <script src="/admin/assistant-ops.js"></script>
   <script src="/admin/assistant.js"></script>
 
@@ -697,7 +705,7 @@
               h('div', { className: 'cp-body' },
                 meta ? h('p', { className: 'cp-meta' }, meta) : null,
                 h('h3', {}, d('name') || 'Venue name'),
-                h('p', { className: 'cp-desc' + (d('description') ? '' : ' cp-empty') }, d('description') || 'The short description goes here.'),
+                h('p', { className: 'cp-desc' + (d('description') ? '' : ' cp-empty') }, d('description') ? CpBoldEls(d('description')) : 'The short description goes here.'),
                 h('div', { className: 'cp-btns' }, h('span', { className: 'cp-map' }, 'Map'), h('span', { className: 'cp-ig' }, 'IG')),
                 h('span', { className: 'cp-more' }, 'MORE'))),
             h('p', { className: 'cp-eyebrow' }, 'After clicking MORE'),
@@ -706,12 +714,12 @@
                 h('h3', {}, d('name') || 'Venue name'),
                 // Line breaks kept, as in the venue popup on the site (2026-12-02).
                 h('p', { className: 'cp-desc' + (d('description') ? '' : ' cp-empty'), style: { whiteSpace: 'pre-line' } },
-                  d('description') || 'The short description goes here.',
+                  d('description') ? CpBoldEls(d('description')) : 'The short description goes here.',
                   d('discountCode') ? h('span', {}, h('br'), h('br'), h('b', {}, 'TICKETS DISCOUNT CODE: ' + d('discountCode'))) : null),
                 hasBox ? h('div', { className: 'cp-box' },
                   hoursEl(d('openingHours')),
                   d('priceRange') ? h('p', { style: { margin: 0 } }, h('b', {}, 'Price Range: '), d('priceRange')) : null) : null,
-                d('note') ? h('div', { className: 'cp-note' }, 'Note: ' + d('note')) : null,
+                d('note') ? h('div', { className: 'cp-note' }, 'Note: ', CpBoldEls(d('note'))) : null,
                 h('div', { className: 'cp-btns' }, h('span', { className: 'cp-map' }, 'Map'), h('span', { className: 'cp-ig' }, 'Instagram')),
                 extra.length ? h('div', { className: 'cp-extra' }, extra) : null)),
             h('p', { className: 'cp-hint' }, 'This preview updates as you type. The website changes about 2 minutes after you press Save.'));

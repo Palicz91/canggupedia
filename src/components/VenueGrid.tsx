@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { MapPin, ArrowLeft, X } from 'lucide-react';
 import { toHref } from '../lib/links';
 import { cdnImage } from '../lib/images';
+import { BoldText } from './BoldText';
 import { subsOf, sortVenues, visibleSubcategories, mergeOrder } from '../lib/venues';
 import { parseOpeningHours, todayName, type DayName } from '../lib/hours';
 
@@ -236,7 +237,7 @@ export default function VenueGrid({
                     {venue.name}
                   </h3>
                   <p className="text-gray-600 mb-6 line-clamp-3">
-                    {venue.description}
+                    <BoldText text={venue.description} />
                   </p>
                   <div className="flex space-x-2 mb-2">
                     {toHref(venue.googleMapsUrl) && (
@@ -312,7 +313,7 @@ export default function VenueGrid({
 
               <h2 className="text-3xl font-bold mb-3">{selectedVenue.name}</h2>
               <p className="text-gray-600 mb-6 whitespace-pre-line">
-                {selectedVenue.description?.trim()}
+                <BoldText text={selectedVenue.description} />
                 {selectedVenue.discountCode && (
                   <>
                     <br /><br />
@@ -359,7 +360,7 @@ export default function VenueGrid({
 
               {selectedVenue.note && (
                 <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-xl p-4 mb-6 whitespace-pre-line">
-                  <strong>Note: {selectedVenue.note}</strong>
+                  <strong>Note: <BoldText text={selectedVenue.note} /></strong>
                 </div>
               )}
 

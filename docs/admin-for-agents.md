@@ -74,6 +74,16 @@ description instead. The section was renamed from "Wellness & Fitness" to "Welln
   admin Type field is hidden with an empty list, the page shows no tab row, and the area box shows no tag
   (Coming Soon only when the area has no BYOM venue). Adding a type under Categories & types brings the
   Type field back after the next build.
+- **Bold words (B button):** venue description, promo/deal description and More info, and event
+  description use the custom `text_bold` widget (`public/admin/text-bold-widget.js`): a plain text box
+  with a B button (and Ctrl/Cmd+B) that wraps the selection in `**...**` (`CpHelpers.toggleBold`).
+  The site prints those words in `<strong>` via `src/lib/bold.ts` (`BoldText.astro` / `BoldText.tsx`)
+  and strips the stars in JSON-LD (`stripBold`). A pair never spans a line break and the bold words
+  can't start or end with a space or star, so stray stars stay as typed. The admin copy of the parser
+  in `helpers.js` is kept equal by `test/bold.test.ts`.
+  The Note stays a plain text box: the site already prints the whole note bold. B works on letters, not
+  stars: all selected words bold → unbold, otherwise all bold; the touched lines are rewritten with one
+  pair per bold stretch, so overlapping selections never leave stray stars.
 
 Example: `src/data/venues/food/canggu-billy-ho.json` →
 `{ "id": "canggu-billy-ho", "name": "Billy Ho", "location": "canggu", "category": "food", "subcategory": ["dinner","brunch"], "featured": true, ... }`
@@ -225,7 +235,8 @@ handle of the long list.)
     side only).
 12. Don't change files outside `src/data/` and `public/images/` for a content request. Code changes are
     a separate job.
-13. Not yet checked: Decap may drop JSON keys that are not admin fields (e.g.
+13. Bold words are `**words**` on one line, no space just inside the stars. Anything else prints as typed.
+14. Not yet checked: Decap may drop JSON keys that are not admin fields (e.g.
     `signatureNights` in one venue file, `endDate` on events) when Ivan next saves that entry. Don't
     rely on an extra key surviving his saves.
 

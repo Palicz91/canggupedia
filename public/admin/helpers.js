@@ -2,6 +2,85 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.CpHelpers = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
+  /**
+   * Hand port of boldParts from src/lib/bold.ts (test/bold.test.ts keeps them equal): splits a
+   * text into plain and bold pieces at double-star pairs that stay on one line.
+   */
+  function boldParts(text) {
+    var s = text == null ? '' : String(text);
+    var re = /\*\*([^\s*](?:[^\n]*?[^\s*])??)\*\*/g, parts = [], last = 0, m;
+    while ((m = re.exec(s)) !== null) {
+      if (m.index > last) parts.push({ text: s.slice(last, m.index), bold: false });
+      parts.push({ text: m[1], bold: true });
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) parts.push({ text: s.slice(last), bold: false });
+    return parts;
+  }
+
+  /**
+   * What the admin's B button does to a text box (text-bold-widget.js). Works on the selected
+   * letters, not on the stars: if every selected word is already bold, B takes the bold off;
+   * otherwise it makes them all bold. The touched lines are then written out again with one pair
+   * of stars round each bold stretch, spaces kept outside, so a selection that starts inside bold
+   * words or runs across two of them can never leave stray stars (code review, 2026-12-06).
+   * Returns the new text and the selection to restore (round the words, stars outside), or null
+   * when nothing but spaces is selected.
+   */
+  function toggleBold(value, start, end) {
+    var v = value == null ? '' : String(value);
+    var s = Math.max(0, Math.min(start, end)), e = Math.min(v.length, Math.max(start, end));
+    while (s < e && /\s/.test(v[s])) s++;
+    while (e > s && /\s/.test(v[e - 1])) e--;
+    if (s >= e) return null;
+    // Pairs never cross a line, so only the touched lines need rewriting.
+    var from = v.lastIndexOf('\n', s - 1) + 1;
+    var to = v.indexOf('\n', e);
+    if (to === -1) to = v.length;
+    var seg = v.slice(from, to);
+    // Each visible letter with its bold flag and its place in the segment.
+    var chars = [];
+    var re = /\*\*([^\s*](?:[^\n]*?[^\s*])??)\*\*/g, last = 0, m, i;
+    function plain(a, b) { for (var k = a; k < b; k++) chars.push({ c: seg[k], bold: false, at: k }); }
+    while ((m = re.exec(seg)) !== null) {
+      plain(last, m.index);
+      for (i = 0; i < m[1].length; i++) chars.push({ c: m[1][i], bold: true, at: m.index + 2 + i });
+      last = m.index + m[0].length;
+    }
+    plain(last, seg.length);
+    var ps = 0, pe = 0;
+    for (i = 0; i < chars.length; i++) {
+      if (chars[i].at < s - from) ps = i + 1;
+      if (chars[i].at < e - from) pe = i + 1;
+    }
+    var allBold = true, any = false;
+    for (i = ps; i < pe; i++) {
+      if (/\s/.test(chars[i].c)) continue;
+      any = true;
+      if (!chars[i].bold) allBold = false;
+    }
+    if (!any) return null;
+    for (i = ps; i < pe; i++) chars[i].bold = !allBold;
+    // Write the segment out again; out[i] = where letter i lands.
+    var text = '', out = [], j;
+    i = 0;
+    while (i < chars.length) {
+      if (!chars[i].bold || chars[i].c === '\n') { out[i] = text.length; text += chars[i].c; i++; continue; }
+      j = i;
+      while (j < chars.length && chars[j].bold && chars[j].c !== '\n') j++;
+      var a = i, b = j;
+      while (a < b && /\s/.test(chars[a].c)) a++;
+      while (b > a && /\s/.test(chars[b - 1].c)) b--;
+      for (var k = i; k < j; k++) {
+        if (k === a && a < b) text += '**';
+        out[k] = text.length; text += chars[k].c;
+        if (k === b - 1 && a < b) text += '**';
+      }
+      i = j;
+    }
+    return { value: v.slice(0, from) + text + v.slice(to), start: from + out[ps], end: from + out[pe - 1] + 1 };
+  }
+
   function slugify(s) {
     return String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
       .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -301,6 +380,8 @@
     fixUrl: fixUrl,
     fixLinks: fixLinks,
     parseOpeningHours: parseOpeningHours,
+    boldParts: boldParts,
+    toggleBold: toggleBold,
     subsOf: subsOf,
     mergeOrder: mergeOrder,
     sortVenues: sortVenues,

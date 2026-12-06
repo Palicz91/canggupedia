@@ -4,6 +4,7 @@ import eventsData from '../data/events.json';
 import { upcomingEvents, baliToday, lastDay } from '../lib/events';
 import { toHref } from '../lib/links';
 import { cdnImage } from '../lib/images';
+import BoldText from '../components/BoldText.astro';
 
 // Build-time cut. The inline script below repeats it in the browser because the site only
 // rebuilds when someone saves in the CMS.
@@ -83,7 +84,7 @@ const sortedEvents = upcomingEvents(eventsData.events, baliToday());
                 </div>
 
                 <p class="text-gray-600 mb-6 line-clamp-3">
-                  {event.description}
+                  <BoldText text={event.description} />
                 </p>
 
                 {toHref(event.ticketUrl) && (

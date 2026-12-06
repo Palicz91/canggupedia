@@ -1,0 +1,8 @@
+---
+/** Ivan's text with the words he marked with the B button in bold (src/lib/bold.ts). */
+import { boldParts } from '../lib/bold';
+
+const { text } = Astro.props as { text?: string | null };
+const parts = boldParts(text?.trim());
+---
+{parts.map((p) => (p.bold ? <strong>{p.text}</strong> : p.text))}

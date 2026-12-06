@@ -6,6 +6,7 @@
 import { toHref } from '../lib/links';
 import { promoMapsHref, type MapsVenue } from '../lib/promo-maps';
 import { cdnImage } from '../lib/images';
+import BoldText from './BoldText.astro';
 
 // The admin writes optional fields only once someone fills them in, so the JSON alone can't type them.
 export interface Promo {
@@ -60,7 +61,7 @@ const mapsHref = promoMapsHref(promo, venues);
       {promo.venue}
     </p>
     {promo.timing && <p class="text-gray-800 font-semibold mb-3">{promo.timing}</p>}
-    <p class="text-gray-600 mb-6 whitespace-pre-line">{promo.description?.trim()}</p>
+    <p class="text-gray-600 mb-6 whitespace-pre-line"><BoldText text={promo.description} /></p>
     <div class="flex flex-wrap gap-2">
       {mapsHref && (
         <a
@@ -113,7 +114,7 @@ const mapsHref = promoMapsHref(promo, venues);
         <button type="button" data-promo-close aria-label="Close" class="float-right text-2xl leading-none text-gray-500 hover:text-gray-800 cursor-pointer">&times;</button>
         <h3 class="font-display font-bold text-2xl text-gray-800 mb-2 pr-8">{promo.title}</h3>
         <p class="text-sunset-orange font-bold text-lg mb-3">{promo.venue}</p>
-        <p class="text-gray-600 whitespace-pre-line">{moreInfo}</p>
+        <p class="text-gray-600 whitespace-pre-line"><BoldText text={moreInfo} /></p>
       </dialog>
       </Fragment>
     )}

@@ -8,6 +8,7 @@ const venues = Object.entries(venueModules).map(([path, v]) => {
 });
 import { categoryConfigs } from '../../data/category-config';
 import { subOrdersFor } from '../../lib/venues';
+import { stripBold } from '../../lib/bold';
 import venueOrder from '../../data/venue-order/uluwatu.json';
 
 export function getStaticPaths() {
@@ -37,7 +38,7 @@ const structuredData = {
     "item": {
       "@type": "LocalBusiness",
       "name": venue.name,
-      "description": venue.description,
+      "description": stripBold(venue.description),
       "image": venue.imageUrl,
       "url": venue.googleMapsUrl,
       ...(venue.priceRange && { "priceRange": venue.priceRange }),
