@@ -1,6 +1,20 @@
 {
   "daily_promos": [
     {
+      "venueInstagram": "https://www.instagram.com/vault.bali",
+      "venue": "VAULT BALI",
+      "imageUrl": "/images/whatsapp-image-2026-11-24-at-3.37.01-pm.jpeg",
+      "location": "canggu",
+      "bookingUrl": "https://wa.me/6281139619892⁠",
+      "days": [
+        "Monday"
+      ],
+      "title": "SAUCE",
+      "id": "sauce-mwufwoqi",
+      "description": "SAUCE – EVERY MONDAY at VAULT BALI\n\nMondays are getting a serious nightlife upgrade!\n\nStep into the underground and experience SAUCE, Vault Bali’s Monday night party, bringing together music, attitude and an electric dance-floor atmosphere.\n\nExpect infectious beats, quality sounds, signature Vault energy and a crowd ready to keep the night going.\n\n📅 Every Monday\n📍 VAULT Bali, Berawa\n🔞 21+\n\n🥃 ENTRY POLICY\n•⁠  ⁠Males: FDC (Fully Drink Charge)\n•⁠  ⁠Ladies: Free Entry\n\n🎟️ SPECIAL GUESTLIST FOR THE CANGGUPEDIA FOLLOWERS!\n\nGuestlist available every:\nMonday, Wednesday, Thursday, Friday, Saturday & Sunday.\n\nCheck our Instagram Stories daily for guestlist details, availability and Terms & Conditions.\n\n🥂 TABLE BOOKINGS\nTables are available with a minimum spend.\n\nFor bookings and enquiries:\n📩 DM us on Instagram\n📲 Or contact us via WhatsApp for a faster response.\n\nDress up, bring your energy and let the music take over.\n\nSAUCE. Your new Monday ritual.",
+      "googleMapsUrl": "https://maps.app.goo.gl/smCSwSiFt5Zj8VmF7"
+    },
+    {
       "venueInstagram": "https://www.instagram.com/warunggouthe",
       "venue": "Warung Gouthe",
       "imageUrl": "/images/chatgpt-image-oct-6-2026-11_18_55-am.png",
@@ -276,20 +290,6 @@
       "id": "meatless-monday-mwufwoqi",
       "description": "MEATLESS MONDAY at XÍCH LÔ – WARUNG VIETNAM! \n\nA little Vietnamese flavour, a lot of fresh ingredients and a reason to go meat-free this Monday!\n\nEnjoy 10% OFF the entire vegan and vegetarian menu at Xích Lô every Monday.\n\nFrom fresh Vietnamese rolls and colourful salads to comforting noodle dishes, discover delicious plant-based options inspired by authentic Vietnamese cuisine.\n\n🌱 10% OFF all vegan & vegetarian menu items\n📅 Every Monday\n📍 Xích Lô – Warung Vietnam, Bali\n\nWhether you’re vegetarian, vegan or simply looking to enjoy something lighter, this is a great excuse to explore Vietnamese flavours.\n\nFresh food, authentic flavours and a beautiful setting surrounded by Bali’s traditional landscape.\n\nMake your Monday meatless! ",
       "googleMapsUrl": "https://maps.app.goo.gl/XzKBj8zY3eyE3tu4A"
-    },
-    {
-      "venueInstagram": "https://www.instagram.com/vault.bali",
-      "venue": "VAULT BALI",
-      "imageUrl": "/images/whatsapp-image-2026-11-24-at-3.37.01-pm.jpeg",
-      "location": "canggu",
-      "bookingUrl": "https://wa.me/6281139619892⁠",
-      "days": [
-        "Monday"
-      ],
-      "title": "SAUCE",
-      "id": "sauce-mwufwoqi",
-      "description": "SAUCE – EVERY MONDAY at VAULT BALI\n\nMondays are getting a serious nightlife upgrade!\n\nStep into the underground and experience SAUCE, Vault Bali’s Monday night party, bringing together music, attitude and an electric dance-floor atmosphere.\n\nExpect infectious beats, quality sounds, signature Vault energy and a crowd ready to keep the night going.\n\n📅 Every Monday\n📍 VAULT Bali, Berawa\n🔞 21+\n\n🥃 ENTRY POLICY\n•⁠  ⁠Males: FDC (Fully Drink Charge)\n•⁠  ⁠Ladies: Free Entry\n\n🎟️ SPECIAL GUESTLIST FOR THE CANGGUPEDIA FOLLOWERS!\n\nGuestlist available every:\nMonday, Wednesday, Thursday, Friday, Saturday & Sunday.\n\nCheck our Instagram Stories daily for guestlist details, availability and Terms & Conditions.\n\n🥂 TABLE BOOKINGS\nTables are available with a minimum spend.\n\nFor bookings and enquiries:\n📩 DM us on Instagram\n📲 Or contact us via WhatsApp for a faster response.\n\nDress up, bring your energy and let the music take over.\n\nSAUCE. Your new Monday ritual.",
-      "googleMapsUrl": "https://maps.app.goo.gl/smCSwSiFt5Zj8VmF7"
     },
     {
       "venueInstagram": "https://www.instagram.com/cinnamor_bali",
@@ -1976,5 +1976,45 @@
       "description": "Traditional Sunday roast with ocean views - booking recommended",
       "googleMapsUrl": "https://maps.google.com/?q=Ulu+Cliffhouse+Uluwatu+Bali"
     }
-  ]
+  ],
+  "promo_order": {
+    "Monday": [
+      "sauce-mwufwoqi",
+      "promo-mon-1",
+      "last-light-monday-sunset-cube-mwufwoqh",
+      "meatless-mondays-mwufwoqh",
+      "metto-monday-mwufwoqh",
+      "tribal-community-for-a-relaxed-afternoon-mwufwoqh",
+      "family-affair-at-da-maria-mwufwoqh",
+      "monday-curry-madness-mwufwoqh",
+      "revs-run-club-mwufwoqh",
+      "acoustic-mondays-mwufwoqh",
+      "after-hours-swing-mwufwoqh",
+      "monday-special-mwufwoqh",
+      "monday-night-open-mic-mwufwoqh",
+      "sushi-mondays-mwufwoqi",
+      "margarita-monday-mwufwoqi",
+      "50k-burger-deal-mwufwoqi",
+      "bagel-promo-mwufwoqi",
+      "monday-dessert-date-mwufwoqi",
+      "margarita-monday-mwufwoqi-2",
+      "lunch-by-the-beach-mwufwoqi",
+      "meatless-monday-mwufwoqi",
+      "matcha-monday-mwufwoqi",
+      "cocktails-and-curry-monday-mwufwoqi",
+      "taverna-late-night-mwufwoqi",
+      "the-roost-mwufwoqi",
+      "2-pizzas-for-the-price-of-1-mwufwoqi",
+      "monday-special-pita-souvlaki-kebabs-for-just-idr-50k-mx2xx7ty",
+      "pasta-2-for-1-mx2xx7ty",
+      "monday-night-open-mic-mx2xx7ty",
+      "burger-and-pint-lunch-deal-mx2xx7ty",
+      "pilsner-and-onion-rings-mx5q4jhj",
+      "steak-frites-for-idr-299k-mx5q4jhk",
+      "full-texas-bbq-for-395k-mx5q4jhk",
+      "huge-chicken-parmigiana-for-just-119k-mx5q4jhk",
+      "99k-pasta-club-at-mx5q4jhk",
+      "99k-wings-buy-1-portion-get-1-free-mx5q4jhk"
+    ]
+  }
 }
