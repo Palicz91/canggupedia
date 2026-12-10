@@ -1534,6 +1534,20 @@
       "googleMapsUrl": "https://maps.app.goo.gl/2xC2XBremG57L8ah9"
     },
     {
+      "venueInstagram": "https://www.instagram.com/ulekanbali/",
+      "venue": "ULEKAN BERAWA",
+      "imageUrl": "/images/whatsapp-image-2026-12-07-at-2.57.34-pm.jpeg",
+      "location": "canggu",
+      "days": [
+        "Friday",
+        "Wednesday"
+      ],
+      "title": " Experience the beauty of Balinese culture",
+      "id": "experience-the-beauty-of-balinese-culture-mxhl81nw",
+      "description": " Experience the beauty of Balinese culture at Ulekan\n\nMake your evenings more special with traditional Balinese Dance Nights, featuring beautiful costumes, graceful movements and captivating cultural performances.\n\n📅 Every Wednesday & Friday\n⏰ Showtimes: 7:30 PM & 8:30 PM\n📍 Ulekan Berawa\n\nA beautiful way to enjoy dinner while experiencing the richness of Balinese culture.",
+      "googleMapsUrl": "https://maps.app.goo.gl/YyUdmzQ2PN2MVqAC8"
+    },
+    {
       "venueInstagram": "https://www.instagram.com/blacksandbrewery",
       "venue": "Black Sand Brewery",
       "imageUrl": "/images/pasta-thursday-at-black-sand-brewery.png",
@@ -2280,6 +2294,73 @@
       "id": "chicken-wings-friday-mxhk0q5u",
       "description": "CHICKEN WINGS FRIDAY AT PIGSTONE TAP HOUSE\n\nFridays are made for crispy chicken wings! Get your hands on 1KG of delicious chicken wings for just IDR 100K, served with your choice of three sauces.\n\nPerfect for sharing, snacking or simply enjoying with your favourite drinks. 🍻\n\n**PROMO DETAILS:**\\\n🍗 1KG Chicken Wings – IDR 100K\\\n🥫 Choice of 3 sauces\\\n📅 Every Friday\n\n📍 Pigstone Tap House, Bali\n\nBig portions, tasty sauces and Friday comfort food. See you at Pigstone!",
       "googleMapsUrl": "https://maps.app.goo.gl/kMddzEgp8kKRCxYD6"
+    },
+    {
+      "venueInstagram": "https://www.instagram.com/thebarnbali/",
+      "venue": "The Barn",
+      "imageUrl": "/images/whatsapp-image-2026-12-07-at-2.24.11-pm.jpeg",
+      "location": "canggu",
+      "days": [
+        "Friday"
+      ],
+      "title": "Happy Fridays",
+      "id": "happy-fridays-mxhl81nv",
+      "description": " Happy Fridays at The Barn\n\nMake your Fridays even better with all-day Happy Hour at The Barn. Whether you’re catching up with friends or kicking off the weekend, there’s always a good reason to enjoy a cocktail or two!\n\n✨ Friday Special:\n🍸 Buy 2 Get 1 FREE on all cocktails\n🥂 Mix & match your favourites\n⏰ Available all day, every Friday\n\n📍 The Barn British Pub & Kitchen, Canggu",
+      "googleMapsUrl": "https://maps.app.goo.gl/TfgTVkrbGT6am7Fe7"
+    },
+    {
+      "venueInstagram": "https://www.instagram.com/takumibali/",
+      "venue": "Takumi Bali",
+      "imageUrl": "/images/whatsapp-image-2026-12-07-at-2.25.58-pm.jpeg",
+      "location": "canggu",
+      "days": [
+        "Friday",
+        "Saturday"
+      ],
+      "title": "An Omakase Experience Worth Savoring",
+      "id": "an-omakase-experience-worth-savoring-mxhl81nv",
+      "description": "An Omakase Experience Worth Savoring at Takumi Bali\n\nDiscover an intimate Japanese dining experience with an exclusive 18-course Omakase, where every course is part of a carefully curated culinary journey.\n\nPerfect for a special dinner, date night or simply treating yourself to something memorable.\n\n✨ 18-Course Omakase\n📅 Every Friday & Saturday\n⏰ Starting at 7 PM\n\n📍 Takumi Bali, Jl. Petitenget No. 43A, Bali",
+      "googleMapsUrl": "https://maps.app.goo.gl/yaszBSifKVttM2qL6"
+    },
+    {
+      "venueInstagram": "https://www.instagram.com/billyho.co/",
+      "venue": "BILLY HO",
+      "imageUrl": "/images/whatsapp-image-2026-12-07-at-2.34.14-pm.jpeg",
+      "location": "canggu",
+      "days": [
+        "Friday"
+      ],
+      "title": "RAMEN CLUB AT BILLY HO",
+      "id": "ramen-club-at-billy-ho-mxhl81nw",
+      "description": "RAMEN CLUB AT BILLY HO\n\nFriday nights are for noodles, cocktails and good music! Pick your favourite ramen, add a cocktail for just IDR 90K and enjoy a lively evening with live DJ sets at Billy Ho.\n\nThe perfect combination of Japanese comfort food and Friday-night vibes. 🍸🎶\n\n**PROMO DETAILS:**\\\n🍜 Ramen Club – Pick Your Noodle\\\n🍸 Add a cocktail for IDR 90K\\\n📅 Every Friday\\\n🎧 Live DJ from 7 PM\n\n📍 Billy Ho – Batu Bolong, Canggu\n\nSlurp, sip and let the music take over your Friday night!",
+      "googleMapsUrl": "https://maps.app.goo.gl/gckBLpUpuJAXwGrb7"
+    },
+    {
+      "venueInstagram": "https://www.instagram.com/nourishbali/",
+      "venue": "NOURISH",
+      "imageUrl": "/images/whatsapp-image-2026-12-07-at-2.37.26-pm.jpeg",
+      "location": "canggu",
+      "days": [
+        "Friday"
+      ],
+      "title": " FRIDAYS ARE FOR BURGERS & BREWS",
+      "id": "fridays-are-for-burgers-and-brews-mxhl81nw",
+      "description": " FRIDAYS ARE FOR BURGERS & BREWS AT NOURISH\n\nMake your Fridays extra delicious with a burger and beer combo! Enjoy any burger paired with a beer, served with crispy shoestring fries, for just IDR 95K.\n\nPROMOTION DETAILS\n📅 Every Friday\n⏰ 4PM – 8PM\n🍔 Any burger + beer + shoestring fries\n💰 IDR 95K\n\nExcludes craft beer",
+      "googleMapsUrl": "https://maps.app.goo.gl/ThHriqLmr7yNj4589"
+    },
+    {
+      "venueInstagram": "https://www.instagram.com/luigishotpizzabali/",
+      "venue": "LUIGI’S HOT PIZZA",
+      "imageUrl": "/images/whatsapp-image-2026-12-07-at-2.42.26-pm.jpeg",
+      "location": "canggu",
+      "bookingUrl": "luigishotpizza.com",
+      "days": [
+        "Friday"
+      ],
+      "title": " CIRCA FRIDAYS",
+      "id": "circa-fridays-mxhl81nw",
+      "description": "FRIDAYS AT LUIGI’S JUST GOT BETTER\n\nGet ready for CIRCA Fridays, featuring SAY LESS, bringing the perfect mix of house, garage and feel-good sounds to kick off your weekend.\n\nCome for the pizza, stay for the music, and enjoy special drink deals throughout the night!\n\nPROMOTION DETAILS\n📅 Every Friday\n⏰ 8PM – Late\n🍹 2-for-1 cocktail jugs\n🕗 Happy deal available from 8PM – 10PM\n🎶 Music by SAY LESS Collective\n\n📍 Luigi’s Hot Pizza, Jl. Batu Mejan, Canggu",
+      "googleMapsUrl": "https://maps.app.goo.gl/pSARALkpTufWTxEdA"
     },
     {
       "venueInstagram": "https://instagram.com/cratecafe",
