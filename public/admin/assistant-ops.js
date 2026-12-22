@@ -42,7 +42,7 @@
   };
   var VENUE = {
     required: ['name', 'location', 'subcategory', 'googleMapsUrl'],
-    fields: { name: 's', location: 'loc2', subcategory: 'subs', imageUrl: 's', description: 's', featured: 'bool', googleMapsUrl: 's', instagramUrl: 's', openingHours: 's', priceRange: 's', note: 's', discountCode: 's', tableBookingUrl: 's', guestlistUrl: 's', ticketUrl: 's' },
+    fields: { name: 's', location: 'loc2', subcategory: 'subs', imageUrl: 's', description: 's', moreInfo: 's', featured: 'bool', googleMapsUrl: 's', instagramUrl: 's', openingHours: 's', priceRange: 's', note: 's', discountCode: 's', tableBookingUrl: 's', guestlistUrl: 's', ticketUrl: 's' },
     plain: ['googleMapsUrl', 'tableBookingUrl', 'guestlistUrl', 'ticketUrl'], insta: ['instagramUrl']
   };
   var HOME = {

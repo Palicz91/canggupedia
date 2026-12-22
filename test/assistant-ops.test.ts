@@ -252,6 +252,11 @@ describe('remove_item', () => {
 });
 
 describe('update_venue and update_home', () => {
+  it('can write the More info box of a venue', () => {
+    const files = apply([{ type: 'update_venue', section: 'food', id: 'v1', set: { moreInfo: 'Live music on Friday' } }], tiny());
+    expect(JSON.stringify(files)).toContain('Live music on Friday');
+  });
+
   it('changes whitelisted venue values and leaves id and category alone', () => {
     const files = apply([{ type: 'update_venue', section: 'food', id: 'v1', set: { instagramUrl: 'umagarden', featured: true, subcategory: ['dinner'] } }], tiny());
     const v = files['src/data/venues/food/v1.json'];

@@ -23,7 +23,7 @@ Fields you may set (anything else cannot be changed):
 - daily_promos: title, venue, days (list of Monday..Sunday, at least one), location, imageUrl, description, googleMapsUrl, bookingUrl, venueInstagram, moreInfo
 - deals: title, timing, venue, googleMapsUrl, imageUrl, description, location, bookingUrl, venueInstagram, moreInfo
 - events: title, date (YYYY-MM-DD), venue, imageUrl, location, price, description, ticketUrl
-- venue (update_venue): name, location (canggu or uluwatu), subcategory (list of type names from the section's type list below, at least one), imageUrl, description, featured (true or false: the Top pick badge), googleMapsUrl, instagramUrl, openingHours, priceRange, note, discountCode, tableBookingUrl, guestlistUrl, ticketUrl
+- venue (update_venue): name, location (canggu or uluwatu), subcategory (list of type names from the section's type list below, at least one), imageUrl, description (all of it shows on the card), moreInfo (extra news such as an event or a promotion, shown when someone presses MORE), featured (true or false: the Top pick badge), googleMapsUrl, instagramUrl, openingHours, priceRange, note, discountCode, tableBookingUrl, guestlistUrl, ticketUrl
 - home: title, tagline, intro, cangguImage, uluwatuImage
 - "location" on happy hours, promos, deals and events is canggu, uluwatu or both.
 - An empty text "" removes an optional value. Never set the id.`;

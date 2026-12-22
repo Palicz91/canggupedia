@@ -195,13 +195,23 @@ describe('admin config', () => {
     const config = await getConfig();
     const wellness = config.collections.find((c: any) => c.name === 'wellness-venues');
     expect(wellness.fields.map((f: any) => f.name)).toEqual([
-      'name', 'location', 'subcategory', 'imageUrl', 'description', 'featured',
+      'name', 'location', 'subcategory', 'imageUrl', 'description', 'moreInfo', 'featured',
       'googleMapsUrl', 'instagramUrl', 'id', 'category',
     ]);
-    expect(wellness.fields.find((f: any) => f.name === 'description').label).toBe('Description');
     const food = config.collections.find((c: any) => c.name === 'food-venues');
     expect(food.fields.map((f: any) => f.name)).toContain('openingHours');
-    expect(food.fields.find((f: any) => f.name === 'description').label).toBe('Short description');
+  });
+
+  it('every venue screen has an optional More info box right under Description (Ivan, 2026-12-22)', async () => {
+    const config = await getConfig();
+    const venueColls = config.collections.filter((c: any) => c.name.endsWith('-venues'));
+    expect(venueColls).toHaveLength(8);
+    for (const coll of venueColls) {
+      const names = coll.fields.map((f: any) => f.name);
+      const more = coll.fields[names.indexOf('description') + 1];
+      expect(more, coll.name).toMatchObject({ name: 'moreInfo', label: 'More info', widget: 'text_bold', required: false });
+      expect(coll.fields.find((f: any) => f.name === 'description').label).toBe('Description');
+    }
   });
 
   it('Food & Dining offers table booking and ticket links, no guestlist (2026-12-06)', async () => {

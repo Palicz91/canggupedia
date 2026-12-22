@@ -23,9 +23,16 @@ const linkField = (label: string, name: string, hint = '', required = false) => 
   label, name, widget: 'string', required, ...(hint ? { hint } : {}),
 });
 
+// text_bold = a text box with a B button (public/admin/text-bold-widget.js, Ivan 2026-12-06); the
+// website prints the starred words bold (src/lib/bold.ts).
+const moreInfoField = {
+  label: 'More info', name: 'moreInfo', widget: 'text_bold', required: false,
+  hint: 'Shows when someone presses MORE, e.g. how to book a table. Leave empty and the card has no MORE button.',
+};
+
 // Admin fields a "simple" section leaves out. Ivan asked on 2026-12-02 for Wellness to have only
 // name, area, type, photo, description, top pick, Maps and Instagram; opening hours and the rest
-// go in the description, which the venue popup shows with its line breaks.
+// go in the description, which the venue card shows whole, with its line breaks.
 const SIMPLE_DROPS = new Set(['openingHours', 'priceRange', 'note', 'discountCode', 'tableBookingUrl', 'guestlistUrl', 'ticketUrl']);
 
 // Fields one section leaves out. Food & Dining takes table bookings and tickets but no guestlist
@@ -78,10 +85,10 @@ function venueFields(cat: (typeof categories)[number], hoursExample: string, sim
             hint: 'Pick one or more. Missing a type? Add it under **Categories & types** in the left menu.' }
         : { label: 'Type', name: 'subcategory', widget: 'hidden', default: [] },
       imageField(),
-      simple
-        ? { label: 'Description', name: 'description', widget: 'text_bold',
-            hint: 'The first lines show on the venue card. The whole text, line breaks and emojis included, shows when someone clicks **More**. Opening hours and prices can go here too.' }
-        : { label: 'Short description', name: 'description', widget: 'text_bold', hint: '2 to 3 sentences. This shows on the venue card.' },
+      { label: 'Description', name: 'description', widget: 'text_bold',
+        hint: `The whole text shows on the venue card, line breaks and emojis included.${simple ? ' Opening hours and prices can go here too.' : ''}` },
+      // Right under Description so the two are easy to tell apart (Ivan, 2026-12-22).
+      { ...moreInfoField, hint: 'Extra news about this place, like an event or a promotion. Shows when someone presses MORE. Leave empty and the card has no MORE button.' },
       { label: 'Show "Our Top Pick" badge', name: 'featured', widget: 'boolean', required: false, default: false,
         hint: 'Only for a few favourites. This adds the badge on the card. To move a venue up or down, use **Order of venues** in the left menu.' },
       linkField('Google Maps link', 'googleMapsUrl', 'Paste the link from Google Maps (Share → Copy link).', true),
@@ -92,11 +99,9 @@ function venueFields(cat: (typeof categories)[number], hoursExample: string, sim
         hint: `Copy the whole week off Google and paste it here — the website lays it out day by day. One line like ${hoursExample} works too.` },
       { label: 'Price range', name: 'priceRange', widget: 'string', required: false, hint: 'e.g. $$ or 150k–300k IDR' },
       { label: 'Note', name: 'note', widget: 'text', required: false,
-        hint: 'Shows as a yellow box when someone opens the venue. Good for "closed on Mondays" or "book ahead".' },
-      // "popup" was the only name this panel gave that panel; the Note hint two lines up already
-      // called the same thing "when someone opens the venue", so both say it that way now.
+        hint: 'Shows as a yellow box on the venue card. Good for "closed on Mondays" or "book ahead".' },
       { label: 'Discount code', name: 'discountCode', widget: 'string', required: false,
-        hint: 'Shows in bold when someone opens the venue.' },
+        hint: 'Shows in bold on the venue card.' },
       // No leading "Optional." on these three: the CMS already prints "(optional)" in the label of
       // every field that is not required, so the hint was saying it a second time.
       linkField('Table booking link', 'tableBookingUrl', 'Adds a green "Table Booking" button. WhatsApp links work: wa.me/62812…'),
@@ -239,13 +244,6 @@ const areaSelect = {
   label: 'Area', name: 'location', widget: 'select', default: 'canggu',
   options: [...areaOptions, { label: 'Canggu and Uluwatu', value: BOTH_AREAS }],
   hint: 'Pick Canggu and Uluwatu to show it on both pages.',
-};
-
-// text_bold = a text box with a B button (public/admin/text-bold-widget.js, Ivan 2026-12-06); the
-// website prints the starred words bold (src/lib/bold.ts).
-const moreInfoField = {
-  label: 'More info', name: 'moreInfo', widget: 'text_bold', required: false,
-  hint: 'Shows when someone presses MORE, e.g. how to book a table. Leave empty and the card has no MORE button.',
 };
 
 // Right under Venue on purpose: Ivan missed it lower down, below Description and Area (2026-11-10).

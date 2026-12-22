@@ -1,98 +1,9 @@
-import { useState, useEffect, useMemo } from 'react';
-import { MapPin, ArrowLeft, X } from 'lucide-react';
-import { toHref } from '../lib/links';
-import { cdnImage } from '../lib/images';
+import { useState, useEffect } from 'react';
+import { ArrowLeft, X } from 'lucide-react';
 import { BoldText } from './BoldText';
+import { VenueCard, type Venue } from './VenueCard';
 import { subsOf, sortVenues, visibleSubcategories, mergeOrder } from '../lib/venues';
-import { parseOpeningHours, todayName, type DayName } from '../lib/hours';
-
-function InstagramIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-    </svg>
-  );
-}
-
-const PLACEHOLDER_LOGO = '/images/pediafamlogo.webp';
-
-function VenueImage({
-  src,
-  alt,
-  className,
-  rounded = '',
-  width,
-  cdn = false,
-  zoom = false,
-}: {
-  width: number;
-  cdn?: boolean;
-  /** Wrap the picture in a button that opens it whole in the site's lightbox (ImageZoom.astro). */
-  zoom?: boolean;
-  src?: string;
-  alt: string;
-  className: string;
-  rounded?: string;
-}) {
-  const [failed, setFailed] = useState(false);
-  const usable = Boolean(src && src.trim()) && !failed;
-
-  if (!usable) {
-    return (
-      <div
-        className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-100 to-orange-100 ${rounded}`}
-        role="img"
-        aria-label={`${alt} — no photo yet`}
-      >
-        <img src={PLACEHOLDER_LOGO} alt="" className="w-24 max-w-[60%] opacity-40" />
-      </div>
-    );
-  }
-
-  const img = (
-    <img
-      src={cdnImage(src, width, cdn)}
-      alt={alt}
-      className={className}
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
-  );
-  if (!zoom) return img;
-  return (
-    <button
-      type="button"
-      className="image-zoom block w-full h-full cursor-zoom-in"
-      data-zoom={cdnImage(src, 1200, cdn)}
-      aria-label={`Show the full picture: ${alt}`}
-    >
-      {img}
-    </button>
-  );
-}
-
-interface Venue {
-  id: string;
-  slug?: string;
-  name: string;
-  description: string;
-  imageUrl?: string;
-  category: string;
-  subcategory: string | string[];
-  location: string;
-  googleMapsUrl: string;
-  instagramUrl: string;
-  openingHours?: string;
-  priceRange?: string;
-  featured?: boolean;
-  discountCode?: string;
-  note?: string;
-  tableBookingUrl?: string;
-  guestlistUrl?: string;
-  ticketUrl?: string;
-}
+import { todayName, type DayName } from '../lib/hours';
 
 interface CategoryConfig {
   title: string;
@@ -136,11 +47,6 @@ export default function VenueGrid({
   // report a hydration mismatch when the visitor's day differs.
   const [today, setToday] = useState<DayName | null>(null);
   useEffect(() => setToday(todayName()), []);
-
-  const hoursByDay = useMemo(
-    () => parseOpeningHours(selectedVenue?.openingHours),
-    [selectedVenue?.openingHours],
-  );
 
   const subOrder = config.subcategories.map((s) => s.value);
   const pills = visibleSubcategories(config.subcategories, venues);
@@ -212,65 +118,13 @@ export default function VenueGrid({
         {filteredVenues.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {filteredVenues.map((venue) => (
-              <div
+              <VenueCard
                 key={venue.slug || venue.id}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden card-hover"
-              >
-                <div className="relative h-48">
-                  <VenueImage
-                    key={venue.imageUrl || 'none'}
-                    src={venue.imageUrl}
-                    width={800}
-                    cdn={cdn}
-                    zoom
-                    alt={venue.name}
-                    className="w-full h-full object-cover"
-                  />
-                  {venue.featured && (
-                    <div className="absolute top-4 right-4 bg-gradient-tropical text-white px-3 py-1 rounded-full text-sm font-bold">
-                      Our Top Pick
-                    </div>
-                  )}
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display font-bold text-2xl text-gray-800 mb-2">
-                    {venue.name}
-                  </h3>
-                  <p className="text-gray-600 mb-6 line-clamp-3">
-                    <BoldText text={venue.description} />
-                  </p>
-                  <div className="flex space-x-2 mb-2">
-                    {toHref(venue.googleMapsUrl) && (
-                    <a
-                      href={toHref(venue.googleMapsUrl)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center space-x-2 bg-sunset-orange text-white py-2 px-4 rounded-xl hover:bg-sunset-coral transition-colors font-semibold"
-                    >
-                      <MapPin size={16} />
-                      <span>Map</span>
-                    </a>
-                    )}
-                    {toHref(venue.instagramUrl, 'instagram') && (
-                    <a
-                      href={toHref(venue.instagramUrl, 'instagram')}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center space-x-2 bg-pink-500 text-white py-2 px-4 rounded-xl hover:bg-pink-600 transition-colors font-semibold"
-                    >
-                      <InstagramIcon size={16} />
-                      <span>IG</span>
-                    </a>
-                    )}
-                  </div>
-                  <button
-                    onClick={() => setSelectedVenue(venue)}
-                    className="flex-1 bg-gray-200 text-gray-700 py-2 px-4 rounded-xl font-semibold hover:bg-gray-300 transition w-full mt-2 cursor-pointer"
-                  >
-                    MORE
-                  </button>
-                </div>
-              </div>
+                venue={venue}
+                today={today}
+                cdn={cdn}
+                onMore={setSelectedVenue}
+              />
             ))}
           </div>
         ) : (
@@ -292,112 +146,18 @@ export default function VenueGrid({
               onClick={(e) => e.stopPropagation()}
             >
               <button
+                type="button"
+                aria-label="Close"
                 onClick={() => setSelectedVenue(null)}
                 className="absolute top-4 right-4 text-gray-500 hover:text-gray-800 cursor-pointer"
               >
                 <X size={22} />
               </button>
 
-              <div className="relative w-full h-56 mb-4">
-                <VenueImage
-                  key={selectedVenue.imageUrl || 'none'}
-                  src={selectedVenue.imageUrl}
-                  width={1024}
-                  cdn={cdn}
-                  zoom
-                  alt={selectedVenue.name}
-                  className="w-full h-full object-cover rounded-xl"
-                  rounded="rounded-xl"
-                />
-              </div>
-
-              <h2 className="text-3xl font-bold mb-3">{selectedVenue.name}</h2>
-              <p className="text-gray-600 mb-6 whitespace-pre-line">
-                <BoldText text={selectedVenue.description} />
-                {selectedVenue.discountCode && (
-                  <>
-                    <br /><br />
-                    <strong>TICKETS DISCOUNT CODE: {selectedVenue.discountCode}</strong>
-                  </>
-                )}
+              <h2 className="font-display font-bold text-2xl text-gray-800 mb-3 pr-8">{selectedVenue.name}</h2>
+              <p className="text-gray-600 whitespace-pre-line">
+                <BoldText text={selectedVenue.moreInfo} />
               </p>
-
-              {(selectedVenue.openingHours || selectedVenue.priceRange) && (
-                <div className="bg-gray-50 rounded-xl p-4 mb-6 text-gray-700">
-                  {hoursByDay ? (
-                    <div className="mb-3">
-                      <p className="font-semibold text-gray-800 mb-1">Opening Hours</p>
-                      <dl className="text-sm">
-                        {hoursByDay.map(({ day, hours }) => (
-                          <div
-                            key={day}
-                            className={`flex justify-between gap-6 py-0.5 ${
-                              day === today ? 'font-semibold text-gray-900' : ''
-                            }`}
-                          >
-                            <dt>{day}</dt>
-                            <dd className="text-right">{hours}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                  ) : (
-                    selectedVenue.openingHours && (
-                      <p className="mb-2">
-                        <span className="font-semibold text-gray-800">Opening Hours: </span>
-                        {selectedVenue.openingHours}
-                      </p>
-                    )
-                  )}
-                  {selectedVenue.priceRange && (
-                    <p>
-                      <span className="font-semibold text-gray-800">Price Range: </span>
-                      {selectedVenue.priceRange}
-                    </p>
-                  )}
-                </div>
-              )}
-
-              {selectedVenue.note && (
-                <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-xl p-4 mb-6 whitespace-pre-line">
-                  <strong>Note: <BoldText text={selectedVenue.note} /></strong>
-                </div>
-              )}
-
-              {/* No Map or Instagram here: the card already shows both, so the popup only adds the
-                  booking buttons (Ivan, 2026-12-06: "seems like double"). */}
-              <div className="flex flex-wrap gap-2">
-                {toHref(selectedVenue.tableBookingUrl) && (
-                  <a
-                    href={toHref(selectedVenue.tableBookingUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 text-center bg-emerald-500 text-white py-2 px-4 rounded-xl font-semibold hover:bg-emerald-600 transition"
-                  >
-                    Table Booking
-                  </a>
-                )}
-                {toHref(selectedVenue.guestlistUrl) && (
-                  <a
-                    href={toHref(selectedVenue.guestlistUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 text-center bg-blue-500 text-white py-2 px-4 rounded-xl font-semibold hover:bg-blue-600 transition"
-                  >
-                    Guestlist
-                  </a>
-                )}
-                {toHref(selectedVenue.ticketUrl) && (
-                  <a
-                    href={toHref(selectedVenue.ticketUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 text-center bg-purple-500 text-white py-2 px-4 rounded-xl font-semibold hover:bg-purple-600 transition"
-                  >
-                    Ticket
-                  </a>
-                )}
-              </div>
             </div>
           </div>
         )}

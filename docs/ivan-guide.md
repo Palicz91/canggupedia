@@ -10,7 +10,9 @@ To change the two big photos on the front page, click Home page. There is one ph
 
 To add a venue, pick a section, click the Add button at the top right, fill in the form, and click Save. Set the Area to Canggu or Uluwatu, that decides which page it shows on. Pick one or more types (Brunch, Bars, Yoga…). For photos, click Choose an image then Upload. No links needed. For Instagram, paste the full link or just the username like @cratecafe. WhatsApp links like wa.me/62812… work too.
 
-When someone clicks MORE on a venue, they see the full description and the Table Booking, Guestlist and Ticket buttons. Map and Instagram are only on the card, not again inside MORE. A button only shows when its link is filled in. Food & Dining venues have Table booking and Ticket links, no Guestlist.
+The venue card shows everything about the place right away: the whole description, opening hours, price range, note, discount code, and the Map, Instagram, Table Booking, Guestlist and Ticket buttons. A button only shows when its link is filled in.
+
+For extra news about a venue, like an event or a promotion, use the More info box right under Description. It is in every section, Wellness included. The card then gets a grey MORE button that opens your text. Leave the box empty and there is no MORE button. When the event is over, empty the box and Save. Food & Dining venues have Table booking and Ticket links, no Guestlist.
 
 To change a venue, type its name in the search box at the top, click it, make your changes, and Save.
 

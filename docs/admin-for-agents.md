@@ -48,7 +48,8 @@ stored in JSON as `/images/<file>`.
 | Area | `location` | `canggu` or `uluwatu` only (never `both` for venues) |
 | Type | `subcategory` | **array** of type `value`s from `categories.json` for this section, at least 1; a section with no types (BYOM) has a hidden empty list `[]` |
 | Photo | `imageUrl` | `/images/<file>`, optional |
-| Short description (Wellness: Description) | `description` | the venue popup keeps its line breaks |
+| Description | `description` | shown whole on the card, line breaks kept |
+| More info | `moreInfo` | optional, every section; the card has a MORE button only when this is filled in, and MORE opens only this text |
 | Show "Our Top Pick" badge | `featured` | boolean, default false; also sorts the venue first (see 4.1) |
 | Google Maps link | `googleMapsUrl` | required |
 | Instagram | `instagramUrl` | full https URL |
@@ -61,13 +62,18 @@ stored in JSON as `/images/<file>`.
 | (hidden) | `category` | the section, equals the folder name |
 
 **Wellness is a short screen (2026-12-02, Ivan's request):** only Venue name, Area, Type, Photo,
-Description, Top Pick, Google Maps and Instagram. Opening hours, price range, note, discount code and the
+Description, More info (since 2026-12-22), Top Pick, Google Maps and Instagram. Opening hours, price range, note, discount code and the
 three booking links are left off (`SIMPLE_DROPS` in `config.yml.ts`); Ivan writes hours into the
 description instead. The section was renamed from "Wellness & Fitness" to "Wellness" (`categories.json`).
 
+**Ivan's change of 2026-12-22, venue cards work like What's On:** the card (`src/components/VenueCard.tsx`)
+shows everything about the place: whole description, opening hours, price range, note, discount code, and
+the Map, IG, Table Booking, Guestlist and Ticket buttons. MORE opens only `moreInfo` (an event, a
+promotion) and is hidden while that is empty. The label "Short description" became "Description" in every
+section. The admin preview in `public/admin/index.html` mirrors the card. Events show their whole
+description too (they were cut at 3 lines with no way to read the rest).
+
 **Ivan's changes of 2026-12-06:**
-- The venue popup (MORE) no longer shows Map and Instagram: the card already has both. It shows only the
-  Table Booking, Guestlist and Ticket buttons, each only when its link is filled in.
 - Food & Dining has Table booking and Ticket links but no Guestlist field (`SECTION_DROPS`).
 - BYOB is now **BYOM** (Build Your Own Meal): title and line in `categories.json`; the folder, URL
   (`/canggu/byob/`) and key `byob` stay. Its only type, Bowls, is gone, so the section has no types: the

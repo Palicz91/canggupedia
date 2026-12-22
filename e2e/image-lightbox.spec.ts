@@ -76,7 +76,7 @@ test.describe('daily promos', () => {
 });
 
 // Ivan, 2026-10-13: "as i check Food&Dining if i click the picture its not zooming".
-test('a Food & Dining venue picture opens whole, on the card and in the MORE popup', async ({ page }) => {
+test('a Food & Dining venue picture opens whole', async ({ page }) => {
   await page.goto('/canggu/food');
   const lightbox = page.locator('#image-lightbox');
   const zoom = page.locator('.image-zoom').first();
@@ -90,15 +90,6 @@ test('a Food & Dining venue picture opens whole, on the card and in the MORE pop
   await page.goBack();
   await expect(lightbox).toBeHidden();
   await expect(page).toHaveURL(/\/canggu\/food/);
-
-  // The popup stops clicks from leaving itself; the picture inside it must still open.
-  await page.getByRole('button', { name: 'MORE' }).first().click();
-  await page.locator('.fixed .image-zoom').click();
-  await expect(lightbox).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(lightbox).toBeHidden();
-  // Closing the picture leaves the popup open underneath.
-  await expect(page.locator('.fixed h2', { hasText: name })).toBeVisible();
 });
 
 for (const path of ['/happy-hour', '/events']) {
